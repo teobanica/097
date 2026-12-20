@@ -1,0 +1,28 @@
+{
+  "title": "Random reflections and quantum expanders",
+  "description": "We average conjugation by r independent uniform trace zero reflections in even dimension N. For fixed r at least 3, the operator norm on traceless matrices with the Hilbert-Schmidt norm converges almost surely to 2 sqrt(r-1)/r. This is the smallest possible limiting norm for r reflections. We prove strong convergence of random adjoint representations of free products of finite groups, with quantitative bounds for matrix coefficients. We also obtain a uniform fluctuation formula for long words and convergence of normalized traces on balls of radius o(N^(2/3)). For 3 reflections, the associated pair of unitaries stays a positive distance from all pairs of size d = o(N), even when both embeddings into the hyperfinite factor can be chosen freely. This release includes the 32-page preprint, LaTeX source, 6 Python programs and their reference outputs.",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Banica, Teodor",
+      "affiliation": "CY Cergy Paris Universit\u00e9",
+      "orcid": "0000-0003-4680-0364"
+    },
+    {
+      "name": "GPT"
+    }
+  ],
+  "keywords": [
+    "quantum expanders",
+    "random matrices",
+    "random reflections",
+    "strong convergence",
+    "free products of finite groups",
+    "free probability",
+    "random walks on trees",
+    "word traces",
+    "hyperfinite factor"
+  ]
+}
+
