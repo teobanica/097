@@ -1,0 +1,40 @@
+r=3: sphere counts agree through 10, generating function through 100
+  length 24: 16756486575/34359738368 = 0.48767794
+  length 26: 138146481171/274877906944 = 0.50257397
+  sqrt(m) coefficients: even 3.343154, odd -2.269414
+  length   50: ratio 0.597971, sqrt(m)(ratio-1/2) 0.69276
+  length  100: ratio 0.645667, sqrt(m)(ratio-1/2) 1.45667
+  length  300: ratio 0.640373, sqrt(m)(ratio-1/2) 2.43133
+  length  500: ratio 0.622248, sqrt(m)(ratio-1/2) 2.73354
+  length  600: ratio 0.615098, sqrt(m)(ratio-1/2) 2.81931
+  length  700: ratio 0.608992, sqrt(m)(ratio-1/2) 2.88366
+  length 1000: ratio 0.595085, sqrt(m)(ratio-1/2) 3.00686
+  length 1500: ratio 0.580308, sqrt(m)(ratio-1/2) 3.11031
+  length 2000: ratio 0.570770, sqrt(m)(ratio-1/2) 3.16495
+  length 1999: sqrt(m) times ratio -2.33812
+r=4: sphere counts agree through 7, generating function through 100
+  length 90: 19023085800147529410208646080520293293476897299/38096479041758720799105023985989904521119137792 = 0.49933974
+  length 92: 228649205510059909977901521874084612292810320625/457157748501104649589260287831878854253429653504 = 0.50015384
+  sqrt(m) coefficients: even 0.531241, odd -2.316471
+  length   50: ratio 0.467076, sqrt(m)(ratio-1/2) -0.23281
+  length  100: ratio 0.503025, sqrt(m)(ratio-1/2) 0.03025
+  length  300: ratio 0.518205, sqrt(m)(ratio-1/2) 0.31532
+  length  500: ratio 0.517562, sqrt(m)(ratio-1/2) 0.39269
+  length  600: ratio 0.516888, sqrt(m)(ratio-1/2) 0.41366
+  length  700: ratio 0.516218, sqrt(m)(ratio-1/2) 0.42910
+  length 1000: ratio 0.514481, sqrt(m)(ratio-1/2) 0.45792
+  length 1500: ratio 0.512428, sqrt(m)(ratio-1/2) 0.48135
+  length 2000: ratio 0.511033, sqrt(m)(ratio-1/2) 0.49342
+  length 1999: sqrt(m) times ratio -2.33076
+r=5: sphere counts agree through 6, generating function through 100
+  sqrt(m) coefficients: even -0.168933, odd -2.400237
+  length   50: ratio 0.422473, sqrt(m)(ratio-1/2) -0.54820
+  length  100: ratio 0.459081, sqrt(m)(ratio-1/2) -0.40919
+  length  300: ratio 0.484535, sqrt(m)(ratio-1/2) -0.26786
+  length  500: ratio 0.489648, sqrt(m)(ratio-1/2) -0.23147
+  length  600: ratio 0.490946, sqrt(m)(ratio-1/2) -0.22177
+  length  700: ratio 0.491886, sqrt(m)(ratio-1/2) -0.21468
+  length 1000: ratio 0.493626, sqrt(m)(ratio-1/2) -0.20156
+  length 1500: ratio 0.495068, sqrt(m)(ratio-1/2) -0.19102
+  length 2000: ratio 0.495849, sqrt(m)(ratio-1/2) -0.18562
+  length 1999: sqrt(m) times ratio -2.40583

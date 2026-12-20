@@ -1,0 +1,4 @@
+N=16: alpha=0.9454, beta=0.8699
+  d=2: random B 1.9625, hill-climbed B 1.7559, lower bound 0.2561
+  d=4: random B 1.8693, hill-climbed B 1.5846, lower bound 0.2439
+  d=8: random B 1.5335, hill-climbed B 1.1141, lower bound 0.1951

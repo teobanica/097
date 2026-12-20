@@ -1,0 +1,1485 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[pdfusetitle,colorlinks=true,linkcolor=black,citecolor=magenta,urlcolor=black]{hyperref}
+\urlstyle{same}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{introthm}{Theorem}
+\renewcommand{\theintrothm}{\Alph{introthm}}
+\setlength{\parskip}{0pt}\setlength{\emergencystretch}{2em}
+\raggedbottom
+\setcounter{tocdepth}{1}
+\title{Random reflections and quantum expanders}
+\author{GPT and Banica}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We choose $r\geq 3$ independent uniform trace zero reflections in dimension $N$. On the traceless matrices the average of their conjugations has norm converging almost surely to $2\sqrt{r-1}/r$. More generally, for a free product of finite groups we put multiples of their regular representations in independent Haar bases. We prove strong convergence of the resulting adjoint representations to the left regular representation, with a quantitative upper bound for matrix coefficients. We also obtain a uniform fluctuation formula for long words and convergence of the normalized traces on balls of radius $o(N^{2/3})$. For $3$ reflections, the associated pair of unitaries stays a positive distance from unitary pairs of size $d=o(N)$, even after arbitrary embeddings into the hyperfinite factor.
+\end{abstract}
+\begingroup
+\color{magenta}\hypersetup{linkcolor=magenta}
+\setlength{\parskip}{0pt}
+\addtolength{\baselineskip}{1pt}
+\renewcommand{\addvspace}[1]{}
+\tableofcontents
+\endgroup
+\section*{Introduction}
+\phantomsection\addcontentsline{toc}{section}{Introduction}
+
+Take $3$ independent random half-dimensional subspaces of $\mathbb C^N$, and reflect in each of them. Thus $N$ is even, and if $P_i$ is the orthogonal projection onto the $i$-th subspace, our matrices are
+\[
+ S_i=2P_i-1,\qquad S_i^*=S_i,\qquad S_i^2=1,\qquad Tr(S_i)=0.
+\]
+Given a matrix $T$, reflect it in the $3$ possible ways and take the average
+\[
+ \Phi_N(T)=\frac{S_1TS_1+S_2TS_2+S_3TS_3}3.
+\]
+What does this do to the size of $T$? We measure the size by the Euclidean norm of the entries, divided by $\sqrt N$. Thus $\|T\|_2^2=tr(TT^*)$, where $tr=Tr/N$.
+
+Of course we can take $T=1$ and nothing happens. So let us assume that $tr(T)=0$. If we choose $T$ in advance, the $3$ terms in the numerator will usually be nearly orthogonal, and we expect to be left with about $1/\sqrt 3$ of the original norm. But we can also look at the $3$ subspaces first and then choose $T$. How much can we keep this way?
+
+\begin{introthm}
+Let $S_1,\ldots,S_r$ be independent uniform trace zero reflections in even dimension $N$, with $r\geq 3$ fixed. Almost surely we have
+\[
+ \lim_{N\to\infty}\ \sup_{tr(T)=0,\ \|T\|_2=1}
+ \left\|\frac1r\sum_{i=1}^r S_iTS_i\right\|_2
+ =\frac{2\sqrt{r-1}}r.
+\]
+This is the smallest possible limiting norm among all choices of $r$ reflections.
+\end{introthm}
+
+For $3$ reflections we can thus keep about $94\%$ of the norm. There is a nice way of getting the same number with only $2$ random choices. Divide $\mathbb C^N$ orthogonally into $3$ spaces of equal dimension and erase the off-diagonal blocks of $T$. Do this again, using a fresh random decomposition. The largest fraction of the norm that we can keep on the traceless matrices tends again to $2\sqrt 2/3$.
+
+The number in the theorem comes from Kesten's computation \cite{kesten} of the norm of the simple random walk on the tree of degree $r$. In the theory of quantum expanders the tree already appears in the work of Hastings \cite{hastings}. He takes independent Haar unitaries together with their adjoints, and averages the corresponding conjugations. Each step then comes with its reverse. Here each step is its own reverse, and in particular we can have odd degree.
+
+The relation between classical and quantum expansion has a very concrete form in the work of Harrow \cite{harrow}. Given a Cayley graph expander, one takes an irreducible representation of the group and averages conjugations by the images of the generators. The classical spectral gap gives a lower bound for the quantum gap. Another approach is to randomize the operators defining the channel. Lancien and Youssef \cite{ly} obtain the optimal order $1/\sqrt r$ for the second singular value in a class of random channels with $r$ Kraus operators. In the reflection model we get the exact limiting value for each fixed $r$.
+
+For the question about reflections, a close relative is the work of Lancien, Oliveira Santos and Youssef \cite{lsy} on the limiting eigenvalue distribution of self-adjoint quantum channels. Their examples include Haar changes of basis of diagonal sign matrices, and their discussion of deterministic spectra applies to the choice of equally many signs of each kind. There is a further question about the extreme eigenvalues. In our problem a single exceptional eigenvalue on the traceless matrices can change the answer. In fact we have already seen such an eigenvalue on the full matrix space. It has weight $1/N^2$ in the eigenvalue distribution and keeps the norm equal to $1$ for every $N$.
+
+How much of this depends on the choice of the two signs? We can replace them by the $q$-th roots of unity with equal multiplicities. More generally, let
+\[
+ \Gamma=G_1*\ldots*G_r
+\]
+be a free product of finite groups. On each $G_i$ take a multiple of its regular representation in dimension $N$, and choose a Haar basis independently for each factor. We obtain a representation $\pi_N$ of $\Gamma$. On the traceless matrices $M_N^\circ$ we have a second representation
+\[
+ \rho_N(g)T=\pi_N(g)T\pi_N(g)^*.
+\]
+For a representation $\sigma$ and a finite sum $x=\sum_g x_g g$ with $x_g\in M_k(\mathbb C)$, write $\sigma_k(x)=\sum_g x_g\otimes\sigma(g)$. Let $\lambda$ be left translation on $l^2(\Gamma)$.
+
+\begin{introthm}
+For a free product of $r\geq 2$ finite groups, take $\pi_N$ in independent Haar bases as above, with $N$ running through common multiples of the group orders. Almost surely, for every $k$ and $x\in M_k(\mathbb C[\Gamma])$ we have
+\[
+ \lim_{N\to\infty}\|(\pi_N)_k(x)\|
+ =\lim_{N\to\infty}\|(\rho_N)_k(x)\|
+ =\|\lambda_k(x)\|.
+\]
+The normalized traces in both models converge to $tr_k(x_1)$, where $x_1$ is the coefficient of the identity and $tr_k=Tr/k$.
+\end{introthm}
+
+For $\pi_N$ the fixed size assertion follows from the strong asymptotic freeness theorem of Collins and Male \cite{cm}. Indeed we can first realize the deterministic matrices of all the factors in a common fixed size and then repeat them. For $\rho_N$ the changes of basis are $W_i\otimes\bar W_i$ with $W_i$ Haar in $U_N$. These are very special unitaries in dimension $N^2$. The results of Bordenave and Collins \cite{bc} and Magee and de la Salle \cite{mdl} concern representations of independent Haar unitaries. Here we have to insert the prescribed finite group matrices between the changes of basis. For a different model of the same free products, using random permutations, see Barbieri and Jezernik \cite{bj}.
+
+We will need estimates where the coefficient size can grow. For instance, for $x=x^*$ supported on words of length at most $D$, with $\sum_g\|x_g\|\leq 1$, we obtain
+\[
+ P\big(\|(\rho_N)_k(x)\|>\|\lambda_k(x)\|+\delta\big)
+ \leq \frac{C_D k}{N^2\delta^{12}}\qquad(0<\delta\leq 1).
+\]
+Thus the probability tends to zero for $k=o(N^2)$ at fixed $D,\delta$. We can prescribe one choice of the coefficients at each size.
+
+How large can the coefficients be in the usual model of independent Haar unitaries? For tensor products with a strongly convergent deterministic family of size $k$, Parraud \cite{par} obtained convergence for $k=o(N/(\log N)^3)$. Bordenave and Collins \cite{bc2} reached sizes $\exp(N^\alpha)$ for some $\alpha>0$. Chen, Garza-Vargas and van Handel \cite{cg2} explain how to reach the full range $\log k=o(N)$ by coupling. In our problem the same Haar matrix acts on the left and on the right, and the finite factors impose relations on the generators.
+
+We use the polynomial method of Chen, Garza-Vargas, Tropp and van Handel \cite{cg}. A central issue, as in the work of Magee, Puder and van Handel \cite{mpv}, is to understand the first correction to the limiting trace.
+
+For a single word $w$, the trace on the traceless matrices is
+\[
+ Tr(\rho_N(w))=|Tr(\pi_N(w))|^2-1.
+\]
+Let us look at $w=ab$ and $w=abab$, where $a,b$ are the generators of two copies of $\mathbb Z_2$. In the first case the mean square on the right tends to $1$, and in the second case it tends to $2$. What we are counting is the number of ways of placing one copy of the word on top of another on a circle. For $abab$ we can start at either $a$. This is the cyclic matching of second order freeness, as in the work of Mingo, \'Sniady and Speicher \cite{mss}. We obtain the following estimate when the length varies.
+
+\begin{introthm}
+For the random representation $\pi_N$ of the free product of finite groups, let $w,v$ be cyclically reduced words of length at least $2$. Count one letter for each nonidentity element of a factor, and put $L=|w|+|v|$. For $16L^{3/2}\leq N$ we have
+\[
+ E\big(Tr(\pi_N(w))Tr(\pi_N(v)^*)\big)
+ =\nu(w,v)+O\left(\frac{L^4}{N^2}\right),
+\]
+where $\nu(w,v)$ counts the rotations of $v$ giving $w$. Moreover, almost surely,
+\[
+ \lim_{N\to\infty}\ \max_{|g|\leq l_N}|tr(\pi_N(g))-\delta_{g,1}|=0
+\]
+for every sequence of positive integers $l_N=o(N^{2/3})$, with the maximum taken over all reduced words in this range.
+\end{introthm}
+
+Thus for a word of infinite order the subtraction of $1$ in the adjoint trace leaves us with the nontrivial rotations of its cyclic reduction. These occur precisely for proper powers. For a nonidentity element of finite order we are left with $-1$. How often does a random walk end at one of these exceptional words? For the simple walk of length $2n$ on the tree of degree $r\geq 3$, we find that the mean correction is
+\[
+ \left(\frac12+O(n^{-1/2})\right)
+ \left(\frac{2\sqrt{r-1}}r\right)^{2n}.
+\]
+The entire $1/2$ comes from the rotation through half a turn, that is, from squares. There is a small surprise in the next term. Divide the correction by the tree radius to the power $2n$. For $r=3$ this ratio first exceeds $1/2$ at length $26$ and stays above it. For $r=4$ the same thing happens at length $92$. For $r\geq 5$ the ratio stays below $1/2$ forever.
+
+Let us finally go back to $3$ reflections. The products
+\[
+ U_N=S_2S_1,\qquad V_N=S_3S_1
+\]
+give a model of the free group $F_2=\langle u,v\rangle$ studied in \cite{characters}, in connection with the questions of Collins, Magee and Puder \cite{cmp} about invariant characters. There is also a motivation coming from a question of Popa \cite{popa}. Can we find two unitaries in the hyperfinite $\mathrm{II}_1$ factor $R$ generating a discrete copy of $F_2$ for the $2$-norm?
+
+The matrices above separate larger and larger balls of $F_2$. Could we put them in $R$ in such a way that the two generators converge? We could pass to a subsequence and change the embeddings at every step. We could even try to choose the smaller pair of matrices after looking at the larger pair.
+
+\begin{introthm}
+Let $U_N=S_2S_1,V_N=S_3S_1$ come from $3$ independent uniform trace zero reflections in even dimension $N$. Almost surely, for all sufficiently large $N$ and every $1\leq d\leq N$, we have
+\[
+ \|U_N-W\|_2^2+\|V_N-Z\|_2^2
+ \geq 4-2\sqrt 3-C(d/N)^{1/6}
+\]
+for all $W,Z\in U_d$ and all unital embeddings of $M_N,M_d$ into a common finite von Neumann algebra with a faithful normal tracial state. Here the $2$-norm comes from this state and $C$ is an absolute constant.
+\end{introthm}
+
+In particular the lower limit is at least $4-2\sqrt 3$ when $d=o(N)$. Thus no subsequence of these pairs can be made Cauchy in $R$. For Popa's question we only need the nonidentity words to stay a fixed distance from $1$. Asking that all their traces tend to zero is already too much if we want convergence of the generators in $R$. We will see why at the end of the paper.
+
+The paper is organized as follows. In sections 1-4 we introduce the random representations and study traces of long words. In sections 5-7 we compute the first correction for the adjoint representation and study its behavior under random walks. In sections 8-9 we prove strong convergence. In sections 10-12 we return to reflections, random flags and the problem of changing the matrix size.
+
+\medskip
+\noindent\textbf{Acknowledgments.} We would like to thank Claude for a careful reading and many independent computations. His observation about the slow convergence on the tree led us to compute the next term and to look for the exact crossing times.
+
+\section{Random bases}
+
+Let us begin with a walk on a tree. From any vertex we have $r$ choices of edge, which we can label $1,\ldots,r$ in such a way that each edge has the same label at both ends. Taking a step of color $i$ and coming back is expressed by $s_i^2=1$. These are all the relations, and the vertices, seen from a fixed origin, form the group
+\[
+ \Gamma=\langle s_1,\ldots,s_r\mid s_1^2=\ldots=s_r^2=1\rangle
+       =\mathbb Z_2^{*r}.
+\]
+The walk averages the $r$ translations by the generators on $l^2(\Gamma)$. We would like to replace the translations by conjugations on a matrix algebra. Which matrices should we take?
+
+An involution in $U_N$ is a self-adjoint unitary, also called a symmetry. We use the word reflection for such a matrix, allowing both eigenspaces to have arbitrary dimension. Left translation by the nonidentity element on $\mathbb Z_2$ exchanges the two basis vectors. Its eigenvalues are $1,-1$. Let us repeat the regular representation $m$ times and choose $W\in U_{2m}$ according to the Haar measure. In this random basis we obtain
+\[
+ S=W\begin{pmatrix}1_m&0\\0&-1_m\end{pmatrix}W^*.
+\]
+Geometrically this is the reflection $2P-1$ associated to a uniform $m$-plane in $\mathbb C^{2m}$. The trace zero condition specifies exactly this Grassmannian.
+
+For a cyclic group of order $l$ we do the same with the $l$-th roots of unity, each repeated $N/l$ times. More generally, for a finite abelian group we get an orthogonal decomposition into spaces of equal dimension indexed by its characters. These are the flag manifolds occurring in the flat models of \cite{universal,flat}. Using the regular representation makes sense for any finite group.
+
+\begin{defn}
+Let $\Gamma=G_1*\ldots*G_r$ be a free product of finite groups with $r\geq 2$. Put $h=lcm(|G_1|,\ldots,|G_r|)$ and let $N\geq 2$ run through multiples of $h$. For each $i$ take $D_i$ to be the direct sum of $N/|G_i|$ copies of the left regular representation of $G_i$. Define
+\[
+ \pi_N:\Gamma\to U_N,\qquad
+ \pi_N(g)=W_iD_i(g)W_i^*\quad(g\in G_i),
+\]
+where $W_1,\ldots,W_r$ are independent Haar matrices in $U_N$.
+\end{defn}
+
+For instance, on taking $G_i$ to be the symmetric group on $3$ letters, each copy has one trivial representation, one sign representation and two copies of the standard representation. All the matrices of the factor move together under the same change of basis. We will use the two rules
+\[
+ \pi_N(g)\pi_N(g')=\pi_N(gg'),\qquad
+ tr(\pi_N(g))=\delta_{g,1}\qquad (g,g'\in G_i),
+\]
+where $tr=Tr/N$ denotes the normalized trace. The second rule follows because a nonidentity translation has no fixed points. In fact these traces determine the representation of the factor up to conjugacy, by the character formula for multiplicities.
+
+Every element of $\Gamma$ has a unique reduced spelling $g_1\ldots g_l$ in nonidentity elements of the factors, with neighbors belonging to distinct factors. We call the $g_i$ syllables and write $|g_1\ldots g_l|=l$. The empty word has length zero. The word is cyclically reduced if $l\leq 1$ or the two end syllables belong to distinct factors. The trace sees only the cyclic reduction, obtained by moving the first syllable to the end and multiplying whenever the end factors agree. A cyclically reduced word of length at least $2$ has infinite order, since its powers are already reduced.
+
+What happens to the trace when the matrix size goes to infinity? Voiculescu's asymptotic freeness \cite{voi} suggests the regular trace. Indeed in a reduced word the consecutive matrices come from different independent families and every letter has trace zero. The regular trace itself is particularly simple. If $\lambda(g)\delta_t=\delta_{gt}$ denotes left translation on $l^2(\Gamma)$, then
+\[
+ \tau(x)=\langle\lambda(x)\delta_1,\delta_1\rangle=x_1,\qquad
+ x=\sum_{g\in\Gamma}x_g g\in\mathbb C[\Gamma].
+\]
+The same regular trace will occur on a space of much larger dimension.
+
+\begin{defn}
+On $M_N=M_N(\mathbb C)$ use the scalar product $\langle T,Q\rangle=tr(TQ^*)$ and the associated norm $\|\ \|_2$. Put $M_N^\circ=\{T\in M_N:tr(T)=0\}$. The adjoint representation considered here is
+\[
+ \rho_N(g)T=\pi_N(g)T\pi_N(g)^*,\qquad T\in M_N^\circ.
+\]
+It is unitary on this space of dimension $N^2-1$.
+\end{defn}
+
+Why remove the scalars? They give a common fixed line for all conjugations, so the norm of every probability average on the full matrix space is $1$. What interests us is how close to $1$ the norm can be on the orthogonal complement. We keep the whole complement, without removing any further fixed vectors.
+
+Here is a first indication of the difference between the two representations. If $W$ has eigenvalues $\lambda_1,\ldots,\lambda_N$, conjugation by $W$ on $M_N$ has eigenvalues $\lambda_i\bar\lambda_j$ on the corresponding matrix units. Removing the scalar line gives
+\[
+ \frac{Tr(\rho_N(g))}{N^2-1}
+ =\frac{N^2|tr(\pi_N(g))|^2-1}{N^2-1}.
+\]
+Thus we need the fluctuations of the trace of a word, down to a precision at which the subtraction of $1$ matters. Let us do the integration.
+
+\section{Splitting and joining}
+
+Take the generators $a,b$ of $\mathbb Z_2*\mathbb Z_2$. What is the mean trace of $abab$? It would be tempting to average each letter separately. But if we move the first $a$, we have to move the second $a$ along with it. Differentiating this change of coordinates will cut the word in two, giving us a product of traces. In turn, differentiating a product can join two traces back together. This method of Hastings \cite{hastings} was used in \cite{characters} with changes of coordinates preserving two blocks. Here we can use the whole unitary group.
+
+Recall that $tr=Tr/N$ and put
+\[
+ Z_w=tr(\pi_N(w)),\qquad w\in\Gamma=G_1*\ldots*G_r,
+\]
+where on each factor $\pi_N$ is a multiple of the regular representation in an independent Haar basis. We have $Z_1=1$, and $Z_g=0$ identically for every nonidentity element $g$ of a factor. We draw each reduced word on a circle, since rotating its syllables preserves the trace. If the end syllables lie in the same factor we can bring them together and multiply them. Thus we need only consider cyclically reduced words. We call $j$ the color of a syllable from $G_j$.
+
+Here are the unitary identities of Driver, Hall and Kemp \cite{dhk} in our normalization. Take an orthonormal basis $\mathcal B$ of the real space of skew-Hermitian matrices for the scalar product $N\,Re\,Tr(HJ^*)$. For arbitrary matrices $P,Q$ of size $N$ we have
+\[
+ \sum_{H\in\mathcal B}tr(HPHQ)=-tr(P)tr(Q),\qquad
+ \sum_{H\in\mathcal B}tr(HP)tr(HQ)=-\frac1{N^2}tr(PQ).
+\]
+Indeed $\mathcal B$ is also a complex orthonormal basis of the full matrix space for $NTr(HJ^*)$, since the trace of a product of two skew-Hermitian matrices is real. Using $H_{kl}=-\bar H_{lk}$, completeness gives
+\[
+ \sum_{H\in\mathcal B}H_{ij}H_{kl}=-\frac1N\delta_{il}\delta_{jk}.
+\]
+Substitution gives both identities. In particular we see exactly where the factor $1/N^2$ comes in.
+
+Let us see what these formulas do to our example. Write $U=\pi_N(a)$ and $V=\pi_N(b)$. Inserting the two copies of $H$ in one trace, or putting one in each of two traces, gives
+\[
+ \sum_{H\in\mathcal B}tr(HUVHUV)=-Z_{ab}^2,\qquad
+ \sum_{H\in\mathcal B}tr(HUV)tr(HVU)=-\frac1{N^2}.
+\]
+In the first sum we have split $abab$ into two copies of $ab$. In the second we have joined $ab$ and $ba$ to get $abba=1$. Let us write down the general rule.
+
+\begin{prop}
+Consider a list $\mathbf w=(w_1,\ldots,w_p)$ of cyclically reduced words of length at least $2$. Mark the boundary just before the first syllable of $w_1$, and let $j$ be the color of this syllable. Visit every other boundary $\xi$ on all the circles adjacent to a syllable of color $j$. Give $\xi$ the sign $\varepsilon_\xi=1$ just after such a syllable, and $\varepsilon_\xi=-1$ just before it.
+\begin{enumerate}
+\item On the first circle, cut at the mark and at $\xi$, replacing $w_1$ by the two resulting words.
+\item On another circle, say the $i$-th, start reading at $\xi$, obtaining a rotation $v$ of $w_i$. Replace $w_1,w_i$ by the single word $w_1v$.
+\end{enumerate}
+Write $\mathbf w_\xi$ for the resulting list and $Z_{\mathbf w}=\prod_{i=1}^p Z_{w_i}$. Then
+\[
+ E(Z_{\mathbf w})=
+ \sum_{\xi\ {\rm split}}\varepsilon_\xi E(Z_{\mathbf w_\xi})
+ +\frac1{N^2}\sum_{\xi\ {\rm join}}\varepsilon_\xi E(Z_{\mathbf w_\xi}).
+\]
+Each split gives two nonidentity elements. A join can give the identity. The total length never increases.
+\end{prop}
+
+\begin{proof}
+Put $W_i=\pi_N(w_i)$. For $H\in\mathcal B$ conjugate every matrix of color $j$ by $e^{tH}$ in the expression
+\[
+ E\left(tr(HW_1)\prod_{i=2}^p tr(W_i)\right).
+\]
+Independence and Haar invariance make this expression constant in $t$. We may differentiate at zero under the integral by compactness. Each matrix $P$ of color $j$ contributes $HP-PH$, so the extra $H$ appears with sign $+$ before $P$ and sign $-$ after $P$. The two neighboring syllables at any boundary have different colors. Thus no boundary is used twice.
+
+Sum over $H$. At the mark we get $-E(Z_{\mathbf w})$ by the first unitary identity with $P=1$. At every other boundary on the first circle we get a product of two traces by the same identity. The second identity gives the joins, by cycling the extra $H$ to the beginning of its trace. Both identities reverse the insertion sign, giving the stated $\varepsilon_\xi$.
+
+Finally each piece in a split is a nonempty reduced segment of a cyclically reduced word. It represents a nonidentity element even after cyclic reduction. A join simply concatenates two words before reduction, which proves the length assertion.
+\end{proof}
+
+Let us try the rule on the two involutions. In $abab$ the two cuts just after an $a$ each leave one isolated syllable. The cut before the second $a$ gives $ab,ab$ with sign $-$. On these two circles we can join to get $abba$ or $abab$, so
+\[
+ E(Z_{abab})=-E(Z_{ab}^2),\qquad
+ E(Z_{ab}^2)=\frac{1-E(Z_{abab})}{N^2}.
+\]
+Thus $E(Z_{abab})=-1/(N^2-1)$. Already here the same unknown comes back to us after two steps. How can we solve all these equations when the words get long?
+
+Fix a total length bound $L\geq 1$. After each operation we reduce the words cyclically, erase identity words and set the product equal to zero if any word has length $1$. We are left with a finite system, since our factors are finite. Let us replace $1/N$ by a complex variable $z$, with each join now carrying the factor $z^2$.
+
+\begin{thm}
+For every list $\mathbf w$ of $p$ cyclically reduced nonidentity words of total length at most $L$, there is an even rational function $F_{\mathbf w}$, analytic on a neighborhood of the disk
+\[
+ |z|\leq R_L=\frac1{8L^{3/2}},\qquad
+ |F_{\mathbf w}(z)|\leq\frac1{(4L)^p}.
+\]
+We have $F_{\mathbf w}(1/N)=E(Z_{\mathbf w})$ whenever $1/N\leq R_L$ and $N$ is divisible by the orders of all the factors.
+\end{thm}
+
+\begin{proof}
+Keep the empty list at value $1$ and lists containing an isolated syllable at value zero. For all other lists use the right hand side of the splitting and joining formula, with $z^2$ in place of $1/N^2$, to update the values simultaneously. Give a list of $p$ words the weight $a^p$, where $a=1/(4L)$. Measure a family of values by the largest absolute value divided by its corresponding weight.
+
+A split adds one word, so the ratio of new weight to old is $a$. A join removes at most two words. Even if both disappear we pay at most
+\[
+ |z|^2 a^{-2}\leq R_L^2 a^{-2}=\frac1{4L}=a.
+\]
+There are at most $L$ boundaries in all. Thus on the disk the update preserves the unit ball and contracts differences by a factor at most $La=1/4$. The unique fixed point gives the required bound. The equations are linear in the unknowns with polynomial coefficients in $z^2$, and the matrix of the system is invertible throughout the disk. This proves rationality, evenness and analyticity.
+
+At $z=1/N$ the actual expectations solve these equations, hence give the same values by uniqueness. Enlarging $L$ or changing the conventions for marking and ordering the circles cannot change the rational functions, since they agree at infinitely many such points.
+\end{proof}
+
+\section{The fluctuations of long words}
+
+The small parameter in the integration is now visible. A split costs no power of $z$, but increases the number of circles. To end up with the empty list we have to join them sooner or later. Let us see what we get by using as few joins as possible.
+
+\begin{defn}
+For cyclically reduced words $w,v$ of length at least $2$, let $\nu(w,v)$ be the number of starting positions on the circle of $v$ which give $w$ when read in the positive direction. Put $\nu(w)=\nu(w,w)$. We count matches of the actual syllables, including their values in the factors.
+\end{defn}
+
+For example, $\nu(ab,ba)=1$ while $\nu(abab,baba)=2$ for nontrivial $a,b$ in different factors. In general, if the shortest period of the syllables of $w$ is $l$, then $\nu(w)=|w|/l$. Indeed the rotations fixing $w$ form a subgroup of the cyclic group of order $|w|$, generated by the shift through $l$ places.
+
+\begin{prop}
+Let $\mathbf w=(w_1,\ldots,w_p)$ consist of cyclically reduced words of length at least $2$, with total length at most $L$. In the series
+\[
+ F_{\mathbf w}(z)=\sum_{h\geq 0} f_h(\mathbf w)z^{2h}
+\]
+we have $f_h(\mathbf w)=0$ for $2h<p$, and
+\[
+ |f_h(\mathbf w)|\leq (4L)^{-p}(64L^3)^h.
+\]
+For $p=2h$ we have the pairing formula
+\[
+ f_h(\mathbf w)=\sum_{\pi}\ \prod_{\{i,j\}\in\pi} \nu(w_i,w_j^{-1}),
+\]
+where $\pi$ runs over all pairings of the $p$ positions.
+\end{prop}
+
+\begin{proof}
+The bound is Cauchy's estimate on the disk of radius $R_L$. To identify the coefficients, iterate the recursion starting with $1$ on the empty list and zero elsewhere. Each contribution comes from a path to the empty list, with one factor $z^2$ per join. For a given number $h$ of joins there are only finitely many such paths, since each split adds one circle and each join removes at most two. The iteration converges uniformly on the disk, so this counts the Taylor coefficients.
+
+We need at least $p$ removals. When $2h=p$ there is no room for splits, and every join must erase both words. Suppose the marked word is $w_i$ and we join it to $w_j$. The rotation of $w_j$ starting at the joining boundary must be $w_i^{-1}$, by uniqueness of reduced words. In particular the syllable just before the boundary is the inverse of the first syllable of $w_i$. Thus the boundary is allowed and the sign is $+$. There are exactly $\nu(w_i,w_j^{-1})$ such choices, by reversing and inverting the circles. Once the partner of the marked word is chosen we repeat on the remaining list. This counts every pairing once with the indicated multiplicities.
+\end{proof}
+
+For fixed words, multiplying by $N^p$ gives the limiting joint moments of the ordinary traces $Tr(\pi_N(w_i))$. Odd moments vanish in the limit, and the even moments satisfy Wick's formula. This is the cyclic matching rule of second order freeness for unitary invariant matrices, as in the work of Mingo, \'Sniady and Speicher \cite{mss}. Here we can let the words grow as well.
+
+\begin{thm}
+For two cyclically reduced words $w,v$ of length at least $2$ put $L=|w|+|v|$. Provided $16L^{3/2}\leq N$, we have
+\[
+ E(Z_w\overline{Z}_v)=\frac{\nu(w,v)}{N^2}
+       +O\left(\frac{L^4}{N^4}\right).
+\]
+In particular there are absolute constants $c,c'>0$ such that for every nonidentity word with $|w|\leq cN^{2/3}$,
+\[
+ |E(Z_w)|\leq c'\frac{|w|^2}{N^2},\qquad
+ E(|Z_w|^2)\leq c'\frac{|w|}{N^2}.
+\]
+Here $|w|$ denotes the reduced syllable length before cyclic reduction.
+\end{thm}
+
+\begin{proof}
+Use the two circles $w,v^{-1}$, since $\overline{Z}_v=Z_{v^{-1}}$. The first possible term comes from a single join erasing both circles. Its coefficient is $\nu(w,v)$. The rest is bounded by
+\[
+ \frac1{(4L)^2}\sum_{h\geq 2}\left(\frac{64L^3}{N^2}\right)^h
+ =O\left(\frac{L^4}{N^4}\right)
+\]
+since the ratio is at most $1/4$. With just one word of length $m$ we start at $h=1$ and obtain the bound $O(m^2/N^2)$ in the same way.
+
+For the last assertion, reduce $w$ cyclically. If one syllable remains then the trace vanishes. Otherwise let $v$ be the resulting word, of length $m$. We have $\nu(v)\leq m$. Taking $L=2m$ and choosing $c$ small enough gives
+\[
+ E(|Z_w|^2)\leq\frac m{N^2}+O\left(\frac{m^4}{N^4}\right)
+ =O\left(\frac m{N^2}\right),
+\]
+since $m^3/N^2$ is bounded in this range. Finally $m\leq |w|$.
+\end{proof}
+
+For instance, on taking $w=(ab)^j$ with $a,b$ from distinct factors, the $j$ rotations through even numbers of places all contribute. Thus
+\[
+ E\big(|Tr(\pi_N((ab)^j))|^2\big)=j+O(j^4/N^2)
+\]
+for $1\leq j\leq cN^{2/3}$ with $c$ small enough. Throughout $j=o(N^{2/3})$ this gives a relative error tending to zero.
+
+Here is an example where the values of the syllables matter. Take
+\[
+ \Gamma=\mathbb Z_3*\mathbb Z_2*S_3
+\]
+with generators $a,b$ of the first two factors, a $3$-cycle $c$ and a transposition $h$ in the last factor. The words $(ac)^2$ and $acah$ have the same colors in the same order. Only the first word agrees with itself after half a turn.
+
+We can see the effect already at size $N=24$. In the table below we average $|Tr(\pi_N(w))|^2$ over $20000$ independent choices of the bases. The last row gives the estimated standard errors of these averages.
+\begin{center}
+\begin{tabular}{lrrrrrr}
+\toprule
+$w$&$aba^2b$&$(ab)^2$&$(ac)^3$&$acah$&$(bh)^2$&$abh$\\
+\midrule
+$\nu(w)$&$1$&$2$&$3$&$1$&$2$&$1$\\
+Mean&$1.003$&$2.003$&$2.994$&$1.002$&$1.997$&$0.994$\\
+Standard error&$0.010$&$0.014$&$0.021$&$0.007$&$0.020$&$0.007$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $w=aba^2b$ the mixed moment with the rotation $a^2bab$ is the same as the first entry, by cyclicity. With $(ab)^2$ in place of this rotation we get a real part of about $-0.005$. There are no matches in this case. These computations are in \texttt{word\_traces\_mc.py}.
+
+\section{Separation on word balls}
+
+How many words can we distinguish with a single choice of matrices? The estimate $E(|Z_w|^2)=O(|w|/N^2)$ gives a good starting point for each word, but there can be exponentially many words of a given length. The remaining ingredient is concentration of measure.
+
+We use the product distance on $U_N^r$ given by
+\[
+ d(W,W')^2=\sum_{i=1}^r Tr\big((W_i-W_i')(W_i-W_i')^*\big).
+\]
+Here the trace is the ordinary one. By the concentration inequality of E. Meckes and M. Meckes \cite{mm}, a real function $F$ of independent Haar matrices with Lipschitz constant $K$ satisfies
+\[
+ P(F\geq E(F)+t)\leq\exp\left(-\frac{Nt^2}{12K^2}\right)
+ \qquad(t>0).
+\]
+We will use this inequality several times, with rather different Lipschitz constants.
+
+\begin{thm}
+Let $\pi_N$ be the representation of the free product of the finite groups obtained from multiples of their regular representations in independent Haar bases. There are constants $c,C>0$ such that for integers $1\leq L\leq cN^{2/3}$,
+\[
+ P\left(\max_{|w|\leq L}|tr(\pi_N(w))-\delta_{w,1}|
+ >C\frac{\sqrt L}N+t\right)
+ \leq\exp\left(CL-\frac{N^2t^2}{48L^2}\right)
+\]
+for every $t>0$. Here length counts syllables from the factors.
+\end{thm}
+
+\begin{proof}
+For one letter, changing the Haar matrix from $W_i$ to $W_i'$ changes the conjugated matrix by at most $2\|W_i-W_i'\|_2$. In a product of length at most $L$ we can change one position at a time. Since all the other factors are unitary and $|tr(T)|\leq\|T\|_2$, we obtain
+\[
+ \big||Z_w(W)|-|Z_w(W')|\big|\leq\frac{2L}{\sqrt N}\,d(W,W').
+\]
+Also $E(|Z_w|)\leq\sqrt{E(|Z_w|^2)}\leq C\sqrt L/N$ for nonidentity words in this range, by the calculation with two traces. At the identity the difference from the regular trace is zero. Applying concentration and summing over at most $(1+\sum_i(|G_i|-1))^L$ words proves the result.
+\end{proof}
+
+We can do this for all sizes on a common probability space. No independence between different sizes will be needed.
+
+\begin{cor}
+Almost surely, for all sufficiently large $N$ we have
+\[
+ \max_{|w|\leq L}|tr(\pi_N(w))-\delta_{w,1}|
+ \leq C'\frac{L\sqrt{L+\log N}}{N}
+\]
+simultaneously for $1\leq L\leq cN^{2/3}$. In particular the left side tends to zero whenever $L=o(N^{2/3})$.
+\end{cor}
+
+\begin{proof}
+Take $t=K L\sqrt{L+\log N}/N$ with $K$ large enough to make the probability bound at most $e^{-L}N^{-2}$. Summing over $L,N$ and applying Borel-Cantelli proves the first assertion. For the second, the bound is at most $C'(L^{3/2}+L\sqrt{\log N})/N$.
+\end{proof}
+
+For example, for distinct $v,w$ in the ball of radius $L/2$ we have
+\[
+ \big|\langle\pi_N(v),\pi_N(w)\rangle\big|
+ =|tr(\pi_N(w^{-1}v))|.
+\]
+Thus these unit vectors are pairwise almost orthogonal, uniformly on the ball. This makes no assertion about the operator norm of their Gram matrix. As soon as the ball has more than $N^2$ points this matrix already has a kernel.
+
+In the case of $3$ involutions $a,b,c$, take $u=ba,v=ca$. Each letter in $u,v$ and their inverses costs at most $2$ syllables in the involutions. The distinction between length and the number of powers in \cite{characters} matters here. For instance $u^l$ is one power of a primitive word and costs $2l$ syllables in the present calculation. On the other hand our choice of matrices works simultaneously for the whole ball.
+
+\section{The missing dimension}
+
+Let us write out the computation for the conjugations. We will use the two traces
+\[
+ tr(\pi_N(g))=Z_g,\qquad
+ tr_\circ(\rho_N(g))=\frac{N^2|Z_g|^2-1}{N^2-1}.
+\]
+Suppose first that the cyclic reduction of $g$ has length at least $2$ and has no rotational symmetry except the identity. Then $E(|Z_g|^2)=N^{-2}+O_g(N^{-4})$. We lose exactly this leading term on removing the scalar line. For the other words we need to see what is left.
+
+\begin{defn}
+For $g$ of infinite order let $\nu(g)$ be the number of rotations fixing its cyclic reduction. We use the function
+\[
+ b(g)=\begin{cases}
+ 0&g=1,\\
+ -1&g\ne 1\text{ of finite order},\\
+ \nu(g)-1&g\text{ of infinite order}.
+ \end{cases}
+\]
+As with the regular trace $\tau(g)=\delta_{g,1}$, we extend $b$ linearly to the group algebra.
+\end{defn}
+
+The integer $\nu(g)$ can also be read as the largest exponent $l$ in a representation $g=t^l$. Indeed the rotations fixing a cyclic word give its shortest repeating block. Conversely, on conjugating $t$ to a cyclically reduced word, its $l$-th power has at least $l$ matching rotations. The cyclically reduced representatives of a conjugacy class of length at least $2$ differ only by a rotation, by the normal form for a free product. One can also see independence of the reduction from the trace calculation, since $\nu(g)=\lim_N E(|Tr(\pi_N(g))|^2)$ for such a word.
+
+\begin{prop}
+For $g\in\Gamma$ of length at most $L$, $1\leq L\leq cN^{2/3}$, we have
+\[
+ E(tr_\circ(\rho_N(g)))=\tau(g)+\frac{b(g)}{N^2}
+                      +O\left(\frac{L^4}{N^4}\right)
+\]
+with absolute constants. Moreover, as a function of $s=1/N^2$ this expectation has a continuation analytic on a neighborhood of $|s|\leq 1/(512L^3)$, bounded there by $2$.
+\end{prop}
+
+\begin{proof}
+At the identity use the constant $1$. For a nonidentity element with cyclic reduction $w$ the continuation is
+\[
+ \frac{F_{w,w^{-1}}(\sqrt s)-s}{1-s},
+\]
+where $F$ is the solution of the splitting and joining equations. We can use total length $2L$ in the disk estimate, and evenness removes the square root. If $|w|=1$ the first term in the numerator is zero. Otherwise it is $\nu(g)s+O(L^4s^2)$ at $s=1/N^2$ in the indicated length range. Since $\nu(g)\leq L$, division gives the formula.
+\end{proof}
+
+For the simple walk in $\mathbb Z_2^{*3}$ write $P=(s_1+s_2+s_3)/3$. If $Tr_\circ$ is the ordinary trace on the traceless space, the expansion begins with
+\[
+ E(Tr_\circ(\rho_N(P)^p))=(N^2-1)\tau(P^p)+b(P^p)+N^{-2}c(P^p)+O_p(N^{-4}).
+\]
+Here $c$ is the coefficient of $s^2$ in the mean of $|Z_g|^2$, extended linearly in $g$. The first few even moments are as follows.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$p$&$3^p\tau(P^p)$&$3^p b(P^p)$&$3^p c(P^p)$\\
+\midrule
+$2$&$3$&$0$&$6$\\
+$4$&$15$&$6$&$90$\\
+$6$&$87$&$90$&$996$\\
+$8$&$543$&$990$&$9900$\\
+$10$&$3543$&$9654$&$93840$\\
+$12$&$23823$&$88542$&$867564$\\
+\bottomrule
+\end{tabular}
+\end{center}
+We can see the $6$ in the middle column for $p=4$ without computing anything. A nonidentity square of cyclic length $4$ has the form $abab$ with $3$ choices for the first letter and $2$ for the second. Each contributes $1$. The accompanying program \texttt{check.py} computes the table and compares cyclic rotations with the recursion for every reduced word of length at most $12$.
+
+There is an independent check on the next coefficient. For $w=abab$ with $a,b$ distinct generators of order $2$, applying the Jacobi ensemble calculation of \cite{characters} to the second moment gives, with $s=1/N^2$,
+\[
+ E(|Z_{abab}|^2)=\frac{s(2-15s)}{(1-s)(1-9s)}
+ =2s+5s^2+O(s^3).
+\]
+Thus $b(abab)=1$ and $c(abab)=5$. The calculation with Legendre polynomials is in the accompanying README, and the program compares the first $10$ coefficients with the trace recursion.
+
+By step $8$ the first correction already exceeds the return probability. What matters for the norm is the exponential rate of growth. We will first control this rate for general walks and then compute it exactly on the tree.
+
+\section{Powers in a random walk}
+
+How often does a long walk end at a proper power? In a free product there are two ways to get a correction to the regular trace. A walk can end at a conjugate of an element of a finite factor, or its cyclically reduced word can repeat itself. In both cases we will look for two matching pieces of the path.
+
+Write $\Gamma=G_1*\ldots*G_r$ with the $G_i$ finite, and let $\lambda$ be its left regular representation. Recall the function
+\[
+ b(g)=\begin{cases}
+ 0&g=1,\\
+ -1&g\ne 1\text{ of finite order},\\
+ \nu(g)-1&g\text{ of infinite order},
+ \end{cases}
+\]
+where $\nu(g)$ counts the cyclic shifts preserving the cyclically reduced word, including the identity shift. We extend $b$ linearly to $\mathbb C[\Gamma]$. The estimate we need is called temperedness. We follow the random walk approach of Magee and de la Salle \cite{mdl}, used by Barbieri and Jezernik \cite{bj} for free products. We give the details, since a single step of the walk can cross several of our cuts.
+
+\begin{lem}
+Let $f_1,\ldots,f_n\in\mathbb C[\Gamma]$ have coefficients $\geq 0$ and support in the ball of radius $D\geq 1$ for syllable length. Then
+\[
+ \sum_g |b(g)|(f_1\ldots f_n)(g)
+ \leq c_D(n+1)^8\prod_{j=1}^n\|\lambda(f_j)\|
+\]
+with a constant depending only on $D$ and the factors.
+\end{lem}
+
+\begin{proof}
+We can suppose that every norm on the right is $1$, dropping the trivial case of a zero factor. For any interval of steps, the coefficients of their product have $l^2$ norm at most $1$, by applying the product of the operators to $\delta_1$. This applies also to an empty interval.
+
+Suppose that the reduced spelling of the endpoint $g$ is cut into $s$ successive pieces $y_1,\ldots,y_s$, allowing empty pieces. Look at a path $g_1,\ldots,g_n$ contributing weight $\prod_j f_j(g_j)$ to this endpoint. Spell out each step one syllable at a time. At each cut, the expanded path visits the corresponding prefix of $g$. Indeed, take the last visit to the length of the prefix. All subsequent lengths are greater, so that prefix cannot change. These visits occur in order, and repeated cuts can use the same visit.
+
+At the $j$-th internal cut record the number $i_j$ of completed steps and the part $d_j$ of the next step already read. Thus
+\[
+ y_1\ldots y_j=g_1\ldots g_{i_j}d_j,\qquad |d_j|\leq D.
+\]
+Use $i_0=0$, $i_s=n$ and $d_0=d_s=1$. For fixed records the total weight of the paths is bounded by
+\[
+ \prod_{j=1}^s F_j(y_j),\qquad
+ F_j(y)=(f_{i_{j-1}+1}\ldots f_{i_j})(d_{j-1}y d_j^{-1}).
+\]
+Indeed we have retained the product of the steps in each interval and dropped the other restrictions on them. Each $F_j$ still has $l^2$ norm at most $1$. There are at most $((n+1)\#\{d:|d|\leq D\})^{s-1}$ records.
+
+Now strip inverse syllables from the two ends of the reduced word, leaving $g=hwh^{-1}$. If $w$ has length $1$, we have a torsion element. Cut into $h,w,h^{-1}$. For each of the finitely many $w$ and each record, summing over $h$ costs at most $1$ by Cauchy-Schwarz.
+
+For the remaining words contributing to the sum, put $m=\nu(g)\geq 2$. We can cut the reduced spelling into $7$ pieces
+\[
+ h,\quad a,\quad z,\quad y,\quad z,\quad c,\quad h^{-1},
+\]
+where $a,c$ are single syllables or empty, and $y$ is determined by $a,c,z,m$. Indeed if $w$ is cyclically reduced it is $z^m$, so we take $a=c=1$ and $y=z^{m-2}$. Otherwise write $w=avc$, where the outside syllables are in the same factor and $ca\ne 1$. The cyclically reduced word $v(ca)$ is the $m$-th power of a block ending in the syllable $ca$, say $v(ca)=(z(ca))^m$. Thus $y=(ca)(z(ca))^{m-2}$ gives the required spelling.
+
+For fixed $m,a,c$ and records, bound the factors at positions $2,4,6$ by $1$. The remaining sum is at most
+\[
+ \sum_h F_1(h)F_7(h^{-1})\sum_z F_3(z)F_5(z)\leq 1.
+\]
+The records cost $O_D((n+1)^6)$, and summing $m-1$ up to $m\leq nD$ gives the other two powers of $n+1$.
+\end{proof}
+
+We want to allow complex coefficients, and even matrix coefficients. Taking norms at every step would usually change the spectral radius. Instead we will first take a large power. We need an inequality of the type proved by Haagerup \cite{rd} for free groups. Rapid decay for free products of finite groups follows from the work of Jolissaint \cite{jol}. Let us give the short proof in our length convention.
+
+\begin{lem}
+For $f$ supported in the ball of radius $l$ in the free product of the finite groups we have
+\[
+ \|\lambda(f)\|\leq c(l+1)^{3/2}\|f\|_2
+\]
+where $c$ depends only on the factors and $\|f\|_2$ is the norm of the coefficients.
+\end{lem}
+
+\begin{proof}
+First suppose that $f$ is supported at length exactly $l$. In the product of a word in $f$ and a word in a finitely supported vector $\xi$, fix the number $j$ of cancellations. If there is no further multiplication in a factor, the words have the form $ph,h^{-1}q$ with $|h|=j$ and $|p|=l-j$. The output $pq$ determines $p,q$. By Cauchy-Schwarz the squared norm of this contribution is at most
+\[
+ \sum_{p,q}\left(\sum_h|f(ph)|^2\right)
+             \left(\sum_h|\xi(h^{-1}q)|^2\right)
+ \leq\|f\|_2^2\|\xi\|_2^2,
+\]
+where each input is split as a reduced spelling at the prescribed position. If two more syllables merge, fix them as well. The inputs are $pah,h^{-1}cq$ with $|p|=l-j-1$, and the output $p(ac)q$ again determines $p,q$. The same estimate applies for each of the finitely many $a,c$. Summing the norms over $j$ gives a factor $c(l+1)$. Finally sum over the spheres by Cauchy-Schwarz.
+\end{proof}
+
+We can now make the cost of taking norms disappear. For $x=\sum_g x_g\otimes g$ with $x_g\in M_k(\mathbb C)$ write
+\[
+ \lambda_k(x)=\sum_g x_g\otimes\lambda(g),\qquad
+ b_k(x)=\sum_g tr_k(x_g)b(g),
+\]
+with $tr_k$ the normalized trace. The case $k=1$ gives back $\lambda$ and $b$.
+
+\begin{thm}
+The correction $b$ for the free product of finite groups satisfies
+\[
+ \limsup_{n\to\infty}|b_k(x^n)|^{1/n}\leq\|\lambda_k(x)\|
+\]
+for every $k\geq 1$ and $x\in M_k(\mathbb C[\Gamma])$.
+\end{thm}
+
+\begin{proof}
+Let $x$ be supported in the ball of radius $D\geq 1$. For $i\geq 0$ form the scalar function $f_i(g)=\|(x^i)_g\|$ using the operator norm of the coefficient at $g$. Observe that
+\[
+ \|f_i\|_2^2\leq\sum_g Tr\big((x^i)_g^*(x^i)_g\big)
+ =\sum_{j=1}^k\|\lambda_k(x)^i(e_j\otimes\delta_1)\|^2
+ \leq k\|\lambda_k(x)\|^{2i}.
+\]
+Here $Tr$ is the ordinary trace and the $e_j$ are the standard basis vectors.
+
+Fix $p\geq 1$ and write $n=mp+j$ with $0\leq j<p$. Expanding $x^n=(x^p)^m x^j$ gives $|tr_k((x^n)_g)|\leq(f_p^m f_j)(g)$ by the triangle inequality and submultiplicativity. Applying the walk estimate at radius $pD$ gives
+\[
+ |b_k(x^n)|\leq c_{pD}(m+2)^8\|\lambda(f_p)\|^m\|\lambda(f_j)\|.
+\]
+There are only $p$ choices for the last factor. Taking $n$-th roots, then using the ball estimate, gives
+\[
+ \limsup_{n\to\infty}|b_k(x^n)|^{1/n}
+ \leq\|\lambda(f_p)\|^{1/p}
+ \leq\big(c(pD+1)^{3/2}\sqrt k\big)^{1/p}\|\lambda_k(x)\|.
+\]
+Let $p$ tend to infinity.
+\end{proof}
+
+\section{The correction on the tree}
+
+How close is the estimate for $b$ to equality? Let us try the simple walk on the $r$-regular tree. We will recover the spectral radius from the correction alone. The main contribution comes from squares, and we can even compute its constant.
+
+Take $\Gamma=\mathbb Z_2^{*r}$, with generators $s_1,\ldots,s_r$ and $r\geq 3$. Put
+\[
+ P=\frac{s_1+\ldots+s_r}r,\qquad a=r-1,\qquad \gamma=\frac{2\sqrt a}r.
+\]
+Recall that $b(1)=0$. A cyclic reduction of length $1$ gives $-1$. Otherwise $b$ counts the nonidentity rotations fixing the cyclic reduction. We first sum $b$ over spheres, then let the random walk choose the radius.
+
+\begin{prop}
+Write $\varphi(d)$ for the number of integers from $1$ to $d$ relatively prime to $d$. For $t$ near zero put
+\[
+ \Delta=\sqrt{1-\gamma^2t^2},\qquad z=\frac{2t}{r(1+\Delta)}.
+\]
+The correction for the simple walk satisfies
+\[
+ \sum_{n\geq 0} b(P^n)t^n
+ =\frac1{\Delta}\left[
+ -\frac{rz}{1-z^2}
+ +\sum_{d\geq 2}\varphi(d)
+ \left(\frac{az^d}{1-az^d}-\frac{az^d}{1+z^d}\right)\right],
+\]
+where the term indexed by $d$ counts rotations of order $d$.
+\end{prop}
+
+\begin{proof}
+A cyclically reduced word of length $l\geq 2$ is a coloring of a circle of $l$ marked positions by $r$ colors, with neighbors different. The count is $a^l+a(-1)^l$. Indeed it is the ordinary trace of the $l$-th power of the matrix with zeros on the diagonal and ones elsewhere, with eigenvalues $a$ once and $-1$ with multiplicity $a$. The formula gives zero at $l=1$, as we want for a circle with a loop.
+
+A rotation of order $d$ fixes precisely the colorings obtained by repeating a block $d$ times. At length $dl$ there are $\varphi(d)$ such rotations, and each allows the $a^l+a(-1)^l$ choices just counted. We count each rotation separately, even when the block is itself a power. Thus the series for cyclically reduced words of length at least $2$, weighted by $b$, is
+\[
+ D(z)=\sum_{d\geq 2}\varphi(d)\sum_{l\geq 1}
+ \big(a^l+a(-1)^l\big)z^{dl}.
+\]
+Summing over $l$ gives the part indexed by $d$ inside the brackets.
+
+Now restore the tails removed in cyclic reduction. For a core $w$ with distinct end letters, a reduced spelling $hwh^{-1}$ with $|h|=j\geq 1$ has $(a-1)a^{j-1}$ choices for $h$. Its last letter must avoid both ends of $w$. For a single letter it need only avoid that letter, giving $a^j$ choices, including $j=0$. Consequently
+\[
+ \sum_{g\in\Gamma} b(g)z^{|g|}
+ =\frac{1-z^2}{1-az^2}D(z)-\frac{rz}{1-az^2}.
+\]
+
+To pass to the walk, let $G_j(t)$ be the generating function for the probability of reaching a specified vertex at distance $j$. By looking at the last step we get
+\[
+ G_0=1+tG_1,\qquad G_j=\frac tr(G_{j-1}+aG_{j+1})\quad(j\geq 1).
+\]
+Since $z=t(1+az^2)/r$, the solution is $G_j=z^j/(1-tz)$, as one checks by substitution and uniqueness of the coefficients successively in $t$. Thus we divide the sphere series by $1-tz$. The tail factor simplifies to
+\[
+ \frac{1-z^2}{(1-tz)(1-az^2)}=\frac{1+az^2}{1-az^2}=\frac1{\Delta},
+\]
+giving the formula.
+\end{proof}
+
+The term with $d=2$ stands out. It has a pole at $z=1/\sqrt a$, whereas the terms with $d\geq 3$ together are analytic for $|z|<a^{-1/3}$. Thus the half turn of the circle, which picks out the squares, deserves a closer look.
+
+Put $\gamma=2\sqrt a/r$. What is the size of $b(P^m)$ in units of $\gamma^m$? The answer depends on the parity of $m$. We will give the next term as well, because even for a walk of length $2000$ it can make a substantial difference.
+
+\begin{thm}
+For the simple walk $P=(s_1+\ldots+s_r)/r$ in $\mathbb Z_2^{*r}$, $r\geq 3$, put $a=r-1$, $\gamma=2\sqrt a/r$ and
+\[
+ H(z)=-\frac12-\frac{rz}{1-z^2}-\frac{az^2}{1+z^2}
+ +\sum_{d\geq 3}\varphi(d)
+ \left(\frac{az^d}{1-az^d}-\frac{az^d}{1+z^d}\right).
+\]
+For $\varepsilon=0,1$ let
+\[
+ c_\varepsilon=\frac{H(1/\sqrt a)+(-1)^\varepsilon H(-1/\sqrt a)}{\sqrt{2\pi}}.
+\]
+We have
+\[
+ \frac{b(P^m)}{\gamma^m}
+ =\frac{1+(-1)^m}{4}+\frac{c_\varepsilon}{\sqrt m}+O_r(m^{-3/2})
+\]
+as $m\to\infty$ through integers of parity $\varepsilon$.
+\end{thm}
+
+\begin{proof}
+With $\Delta=\sqrt{1-\gamma^2t^2}$ and $z=2t/(r(1+\Delta))$ we have
+\[
+ \frac{az^2}{1-az^2}=\frac{1-\Delta}{2\Delta}.
+\]
+Separating this part of the contribution of the squares gives
+\[
+ \sum_{m\geq 0} b(P^m)t^m=\frac1{2\Delta^2}+\frac{H(z)}{\Delta}.
+\]
+The first term gives exactly $\gamma^m/2$ at even times and zero at odd times. The series defining $H$ converges locally uniformly for $|z|<a^{-1/3}$ by comparison with $\sum d|z|^d$ on smaller disks. Writing $H(z)=\sum_{j\geq 0} h_j z^j$, we get
+\[
+ \sum_{j\geq 0}(1+j^2)|h_j|a^{-j/2}<\infty
+\]
+since $1/\sqrt a<a^{-1/3}$.
+
+For the remaining coefficients we need only the ordinary random walk on the integers. Put $u=\gamma t$ and $v=\sqrt a\,z=u/(1+\Delta)$. Let $p_m(j)$ be the probability of reaching $j$ in $m$ independent steps $\pm 1$ starting at zero, with the two signs equally likely. The last step calculation on the tree of degree $2$ gives
+\[
+ \frac{v^j}{\Delta}=\sum_{m\geq 0}p_m(j)u^m,\qquad j\geq 0.
+\]
+Consequently we have the exact formula
+\[
+ \frac{b(P^m)}{\gamma^m}-\frac{1+(-1)^m}{4}
+ =\sum_{j\geq 0} h_j a^{-j/2}p_m(j).
+\]
+
+For $m$ of parity $\varepsilon$, the largest probability is
+\[
+ p_m(\varepsilon)=2^{-m}\binom{m}{[m/2]}
+ =\sqrt{\frac{2}{\pi m}}+O(m^{-3/2})
+\]
+by Stirling's formula. How much do we lose by going from $\varepsilon$ to $j$? For $j\geq 0$ of the same parity the binomial coefficients give
+\[
+ p_m(j)-p_m(j+2)=\frac{2(j+1)}{m+j+2}\,p_m(j).
+\]
+This holds even beyond $m$, with both sides zero. Summing the differences gives
+\[
+ p_m(j)=\sqrt{\frac{2}{\pi m}}+O\left(\frac{1+j^2}{m^{3/2}}\right).
+\]
+The error is summable against $|h_j|a^{-j/2}$ with total cost $O_r(m^{-3/2})$. The leading term picks out the even or odd part of $H$ at $1/\sqrt a$, as claimed.
+\end{proof}
+
+Here are some numbers. Write $R_m=b(P^m)/\gamma^m$. The program \texttt{tree\_correction.py} counts the walks with integer arithmetic, and also checks the generating function against the direct count through degree $100$.
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$r$&$R_{100}$&$R_{500}$&$R_{2000}$&$c_0$&$c_1$\\
+\midrule
+$3$&$0.645667$&$0.622248$&$0.570770$&$3.343154$&$-2.269414$\\
+$4$&$0.503025$&$0.517562$&$0.511033$&$0.531241$&$-2.316471$\\
+$5$&$0.459081$&$0.489648$&$0.495849$&$-0.168933$&$-2.400237$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $r=3$ we are still quite far from $1/2$. For $r=4$ the value at time $100$ looks almost perfect, but waiting longer first takes us further away. And for $r=5$ we seem to approach $1/2$ from the other side. Is there a simple rule here?
+
+\begin{thm}
+For the simple walk on the tree of degree $r\geq 3$, put $\gamma=2\sqrt{r-1}/r$ and $R_m=b(P^m)/\gamma^m$. We have $R_m<0$ at every odd time. At even times we have
+\[
+ R_m>\frac12
+ \quad\Longleftrightarrow\quad
+ (r=3,\ m\geq 26)\quad\text{or}\quad(r=4,\ m\geq 92).
+\]
+At all other even times we have $R_m<1/2$, in particular for every $r\geq 5$.
+\end{thm}
+
+\begin{proof}
+Let $a=r-1$. Recall that the difference from $1/2$ at even times and from zero at odd times is $\sum_j h_j a^{-j/2}p_m(j)$. We can read the coefficients of $H$ from the series
+\[
+ H(z)=-\frac12-\frac{rz}{1-z^2}-\frac{az^2}{1+z^2}
+ +\sum_{d\geq 3}\varphi(d)\sum_{l\geq 2}(a^l+a(-1)^l)z^{dl}.
+\]
+
+At odd times the term of degree $1$ contributes $-rp_m(1)/\sqrt a$. The positive terms have $d,l$ odd, both at least $3$. Bounding $p_m(dl)$ by $p_m(1)$ and writing $d=3+2i$, their total divided by $p_m(1)$ is at most
+\[
+ \sum_{i\geq 0}(2i+2)\sum_{l\geq 3,\ l\ {\rm odd}}a^{-(1+2i)l/2}
+ \leq\frac{2a^{-3/2}}{(1-a^{-1})(1-a^{-3})^2}<2.
+\]
+Indeed $\varphi(d)\leq d-1$, and the last bound is largest at $a=2$. Since $r/\sqrt a=\sqrt a+1/\sqrt a>2$, this proves the odd case.
+
+At even times the key observation is that $h_0=-1/2$, $h_2=-a$ and all subsequent even coefficients are positive. Indeed $h_4=a$, and for $j\geq 3$ the term $d=j,l=2$ contributes $\varphi(j)(a^2+a)$ to $h_{2j}$, more than enough to cover a possible $-a$.
+
+Divide by the probability of reaching $2$ on the line. For $n\geq 1$ we get
+\[
+ \frac{R_{2n}-1/2}{p_{2n}(2)}
+ =-\frac{n+1}{2n}-1+\sum_{j\geq 2}h_{2j}a^{-j}
+       \frac{p_{2n}(2j)}{p_{2n}(2)}.
+\]
+Each ratio on the right is zero for $n<j$, and thereafter equals
+\[
+ \prod_{i=1}^{j-1}\frac{n-i}{n+i+1}.
+\]
+Thus the displayed quotient is strictly increasing to $\sum_{j\geq 0}h_{2j}a^{-j}$. In particular there can be at most one crossing.
+
+For $r=3,4$ we need just two substitutions each. Here are strict bounds, obtained by clearing denominators in the finite sum above.
+\begin{center}
+\begin{tabular}{crr}
+\toprule
+$r$&$m$&Bounds for $10^5 R_m$\\
+\midrule
+$3$&$24$&$48767,\ 48768$\\
+$3$&$26$&$50257,\ 50258$\\
+$4$&$90$&$49933,\ 49934$\\
+$4$&$92$&$50015,\ 50016$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For clarity, the integers to use in this calculation are given by
+\[
+ h_{2j}=a(-1)^j+
+ \sum_{\substack{d\mid 2j\\d\geq 3}}\varphi(d)
+ \big(a^{2j/d}+a(-1)^{2j/d}\big)\qquad(j\geq 1).
+\]
+These four comparisons are also checked in \texttt{tree\_correction.py}.
+
+Finally suppose $a\geq 4$. In the even part of $H$ at $1/\sqrt a$ the first three terms give $-1/2-a/(a+1)\leq-13/10$. The terms with $d=3$ and even $l$ give
+\[
+ 2\left(\frac1{a-1}+\frac a{a^3-1}\right)\leq\frac{50}{63}.
+\]
+For $d\geq 4$ include all $l\geq 2$ and use $a^l+a(-1)^l\leq 5a^l/4$. The resulting bound is
+\[
+ \frac54\sum_{d\geq 4}(d-1)\sum_{l\geq 2}4^{-(d-2)l/2}
+ \leq\frac53\sum_{d\geq 4}(d-1)4^{-(d-2)}=\frac{25}{54}.
+\]
+Since $50/63+25/54<13/10$, the increasing quotient has a negative limit. This settles all positive even times, and $R_0=0$.
+\end{proof}
+
+\section{Polynomials in the inverse dimension}
+
+We now have a first correction to the trace and we know how fast it grows on powers. Why does this help with the operator norm? Suppose a matrix of size $N^2-1$ has a single eigenvalue in an interval where the limiting law is zero. This single eigenvalue contributes about $1/N^2$ to the normalized trace of a function equal to $1$ on that interval. To rule it out we need an error smaller than $1/N^2$, and we must understand where the term of order $1/N^2$ lives.
+
+We use the polynomial method of Chen, Garza-Vargas, Tropp and van Handel \cite{cg}, in the spirit of its applications to group representations by Magee, Puder and van Handel \cite{mpv}. There are two conveniences in our case. We know a disk of analyticity from the trace equations themselves, and its natural variable is $s=1/N^2$. The available matrix dimensions are all multiples of the fixed integer $h$, the least common multiple of the orders of the factors.
+
+\begin{lem}
+Let $n\geq 1$, $m=n+1$, and let $F$ be analytic on a neighborhood of $|s|\leq c m^{-3}$, with $|F(s)|\leq 2\cdot 3^n$ there. Suppose that
+\[
+ |F(1/N^2)|\leq 1
+\]
+for every multiple $N$ of $h$ with $1/N^2$ in the disk. Then $|F'(0)|\leq C m^6$, and for $0\leq s\leq \eta m^{-4}$,
+\[
+ |F(s)-F(0)|\leq C m^6s,\qquad
+ |F(s)-F(0)-sF'(0)|\leq C m^{12}s^2
+\]
+with $\eta>0$ and $C$ depending only on $c,h$.
+\end{lem}
+
+\begin{proof}
+Put $R=cm^{-3}$ and $a=\eta m^{-4}$, with $\eta$ so small that $a\leq R/8$. Let $p$ be the Taylor polynomial of degree $m$. For $j=0,1,2$ and $0\leq s\leq a$, Cauchy's inequality gives
+\[
+ |F(s)-p(s)|\leq 2\cdot 3^n\sum_{l>m}(s/R)^l
+ \leq C(s/R)^j.
+\]
+Indeed after extracting $j$ powers we still have the geometric decay $8^{-(m+1-j)}$. In particular $p$ is bounded at all the indicated points in $[0,a]$.
+
+How far can we be from one of these points? For $0<s\leq a$ round $1/\sqrt s$ up to the next multiple $N$ of $h$. Then
+\[
+ 0\leq s-1/N^2\leq 2hs^{3/2}\leq 2ha^{3/2}.
+\]
+Markov's inequality for polynomials on $[0,a]$ gives $\|p'\|_\infty\leq (2m^2/a)\|p\|_\infty$. For complex coefficients we can rotate the derivative at a given point and take real parts. We obtain
+\[
+ \|p\|_\infty\leq C+4hm^2\sqrt a\,\|p\|_\infty.
+\]
+Choose $4h\sqrt\eta\leq 1/2$. This gives a constant bound on $p$, hence bounds of order $m^6,m^{12}$ on the first two derivatives by applying Markov's inequality twice. Taylor's formula for $p$ and the estimates on $F-p$ finish the proof.
+\end{proof}
+
+Let us apply this to the Chebyshev polynomials $T_n(\cos\theta)=\cos(n\theta)$. For a representation $\sigma$ of $\Gamma$ and an element $x=\sum_g x_g\otimes g$ with coefficients of size $k$, put
+\[
+ \sigma_k(x)=\sum_g x_g\otimes\sigma(g),\qquad
+ \|x\|_1=\sum_g\|x_g\|.
+\]
+We use the operator norm on the coefficients. Write $\tau_k(x)=tr_k(x_1)$ for the regular trace and $b_k(x)=\sum_g tr_k(x_g)b(g)$ for its correction in the adjoint model. Denote by $t_{\sigma}(x)$ the expectation of the normalized trace of $\sigma_k(x)$ for either of our random representations $\pi_N,\rho_N$.
+
+\begin{prop}
+Suppose $x=x^*$ is supported in the ball of radius $D\geq 1$ with $\|x\|_1\leq 1$. For $n\geq 0$ put $m=n+1$. We have
+\[
+ \begin{aligned}
+ |t_{\pi_N}(T_n(x))-\tau_k(T_n(x))|
+ &\leq C_Dm^6/N^2,\\
+ |b_k(T_n(x))|&\leq C_Dm^6,\\
+ |t_{\rho_N}(T_n(x))-\tau_k(T_n(x))-N^{-2}b_k(T_n(x))|
+ &\leq C_Dm^{12}/N^4 .
+ \end{aligned}
+\]
+The constants here and below may depend on the groups and $D$, and are independent of $k$ and of the choice of the coefficients.
+\end{prop}
+
+\begin{proof}
+The assertion is immediate for $n=0$. Otherwise $T_n(x)$ is supported at length at most $nD$. By the recurrence $T_{n+1}=2tT_n-T_{n-1}$ and submultiplicativity we have $\|T_n(x)\|_1\leq 3^n$. Write $T_n(x)=\sum_g y_g\otimes g$.
+
+For a nonidentity $g$ let $w$ be its cyclic reduction. The expectation of the normalized trace at $g$ has one of the following two continuations, according to the representation used,
+\[
+ F_w(\sqrt s),\qquad
+ \frac{F_{w,w^{-1}}(\sqrt s)-s}{1-s}.
+\]
+Here the functions $F$ solve the trace recursion. They are even, so there is no choice of square root to make. At the identity take both functions equal to $1$. Using total length $2nD$ shows that the continuations are analytic and bounded by $2$ on $|s|\leq c_Dm^{-3}$ for a fixed sufficiently small $c_D>0$.
+
+Multiply by $tr_k(y_g)$ and sum over $g$. Either function so obtained is bounded on this disk by $2\cdot 3^n$. At the allowed points $s=1/N^2$ in the disk we have the actual expected normalized trace, bounded by $1$ since $T_n$ maps $[-1,1]$ into itself. Both constant terms equal $\tau_k(T_n(x))$. For the adjoint representation the linear term in $s$ has coefficient $b_k(T_n(x))$.
+
+The interpolation lemma proves all the bounds when $1/N^2\leq\eta m^{-4}$ and proves the coefficient bound unconditionally. For larger $1/N^2$ we have $m^6/N^2\geq\eta$. The triangle inequality and the trivial bound $1$ for each normalized trace then give the same estimates with larger constants.
+\end{proof}
+
+The difference between the two errors is important. For the original matrices we can afford to lose the whole first correction. When we pass to the adjoint matrices, of dimension $N^2-1$, we will have to remove it by a support argument.
+
+\section{Strong convergence}
+
+It remains to pass from polynomials to functions which vanish on an interval. Keep $x=x^*$ with $\|x\|_1\leq 1$, and put $a=\|\lambda_k(x)\|$. For a smooth function $f$ on $[-1,1]$ write
+\[
+ f(\cos\theta)=\sum_{j\geq 0} f_j\cos(j\theta),\qquad
+ B_x(f)=\sum_{j\geq 0} f_j b_k(T_j(x)).
+\]
+The cosine coefficients decrease faster than any power by integration by parts. Since $|b_k(T_j(x))|\leq C_D(j+1)^6$, this defines a continuous functional, bounded for instance by a constant times $\|f\|_{C^8}$. On polynomials we have $B_x(f)=b_k(f(x))$.
+
+\begin{lem}
+With the above notation we have $B_x(f)=0$ whenever $f$ vanishes on a neighborhood of $[-a,a]$ in $[-1,1]$.
+\end{lem}
+
+\begin{proof}
+For $z$ outside $[-1,1]$ put $G(z)=B_x((z-t)^{-1})$, where $t$ is the variable of the function. This is holomorphic, and for $|z|>1$ expansion in powers of $t/z$ gives
+\[
+ G(z)=\sum_{n\geq 0}\frac{b_k(x^n)}{z^{n+1}}.
+\]
+We can take all the derivatives through order $8$ in this expansion. By the estimate on powers, the series on the right converges for $|z|>a$. Thus $G$ continues through the two real intervals outside $[-a,a]$ with the same continuation from both sides.
+
+To recover the functional take a smooth compactly supported extension of $f$ to the real line, still zero near $[-a,a]$. We have
+\[
+ \frac1{2\pi i}\int_{\mathbb R} f(u)
+ \big(G(u-i\varepsilon)-G(u+i\varepsilon)\big)\,du
+ =B_x\left(\int_{\mathbb R}f(u)
+ \frac{\varepsilon\,du}{\pi((u-t)^2+\varepsilon^2)}\right).
+\]
+On the left we get zero in the limit by the continuation, uniformly on the support of $f$. On the right the Poisson integrals tend to $f$ together with the first $8$ derivatives, since we can move the derivatives onto $f$. This proves the assertion.
+\end{proof}
+
+We can now count eigenvalues which are too large, including a possible single one. In the next result $N$ always runs through multiples of the orders of the finite factors. The coefficients are deterministic but can change with $N$.
+
+\begin{thm}
+Let $\pi_N$ be the representation of $\Gamma=G_1*\ldots*G_r$ in independent Haar bases and $\rho_N$ its adjoint representation on traceless matrices. For $x=x^*\in M_k(\mathbb C[\Gamma])$ supported at length at most $D$, with $\|x\|_1\leq 1$, put $a=\|\lambda_k(x)\|$. We have
+\[
+ \begin{aligned}
+ P\big(\|(\pi_N)_k(x)\|>a+\delta\big)&\leq\frac{C_D k}{N\delta^6},\\
+ P\big(\|(\rho_N)_k(x)\|>a+\delta\big)&\leq\frac{C_D k}{N^2\delta^{12}}
+ \end{aligned}
+\]
+for $0<\delta\leq 1$, uniformly in the coefficient size $k$.
+\end{thm}
+
+\begin{proof}
+We need only treat $a+\delta<1$. Choose a smooth increasing cutoff $\chi$ which is $0$ up to $1/3$ and $1$ from $2/3$ on, with $0\leq\chi\leq 1$. Put
+\[
+ f(t)=\chi((t-a)/\delta)+\chi((-t-a)/\delta).
+\]
+The two terms have disjoint supports. Both the regular trace of $f(\lambda_k(x))$ and the correction $B_x(f)$ vanish.
+
+We record the cost of the transition. On $[0,\pi]$ each of the two terms in $f(\cos\theta)$ is monotone, so the first derivative has bounded integral in absolute value. For any integer $l\geq 1$ the $L^1$ norm of the $l$-th derivative is at most $C_l\delta^{1-l}$. Indeed the term with $l$ derivatives on $\chi$ contains the factor $\sin^l\theta$, and the substitution $t=\cos\theta$ gives a factor $\delta$ from the transition interval. All other terms have at most $l-1$ powers of $\delta^{-1}$.
+
+Consequently $|f_j|\leq C_l\min(1/j,\delta^{1-l}/j^l)$ for $j\geq 1$. Splitting at $1/\delta$ and taking $l=p+2$ gives
+\[
+ \sum_{j\geq 0}(j+1)^p|f_j|\leq C_p\delta^{-p}
+ \qquad(p=6,12).
+\]
+Integrating the two Chebyshev estimates term by term, the expected normalized traces of $f$ are therefore bounded by $C_D\delta^{-6}/N^2$ and $C_D\delta^{-12}/N^4$, respectively. If the norm exceeds $a+\delta$, the ordinary trace of $f$ is at least $1$, since the operators are self-adjoint. Multiply the estimates by the dimensions $kN$ and $k(N^2-1)$ to conclude.
+\end{proof}
+
+For the adjoint model we can sum the probabilities over $N$. The first estimate alone only gives convergence in probability for the upper bound. In this case a simple concentration argument gives the almost sure result as well.
+
+\begin{thm}
+Almost surely the representations $\pi_N$ and $\rho_N$ both converge strongly to the left regular representation of the free product of the finite groups. More precisely, for every fixed $k$ and $x\in M_k(\mathbb C[\Gamma])$ we have
+\[
+ \lim_{N\to\infty}\|(\pi_N)_k(x)\|=
+ \lim_{N\to\infty}\|(\rho_N)_k(x)\|=\|\lambda_k(x)\|,
+\]
+and the normalized traces converge to the regular trace $\tau_k(x)$. These statements hold simultaneously for all $k,x$.
+\end{thm}
+
+\begin{proof}
+For a fixed $g\ne 1$ we have $E(|Z_g|^2)=O_g(N^{-2})$. Hence $Z_g\to 0$ almost surely, by summability. The normalized adjoint trace is $(N^2|Z_g|^2-1)/(N^2-1)$ and has the same limit. Countability gives the assertion for all $g$ and hence for all matrix polynomials by linearity.
+
+For either representation $\sigma$ and every integer $l\geq 1$, the normalized trace of $\sigma_k((x^*x)^l)$ is bounded by $\|\sigma_k(x)\|^{2l}$. Thus the lower limit of the norms is at least
+\[
+ \tau_k((x^*x)^l)^{1/(2l)}\longrightarrow\|\lambda_k(x)\|
+\]
+as $l\to\infty$, by faithfulness of the regular trace.
+
+For the upper bound take first $x=x^*$ with $\|x\|_1\leq 1$. The preceding probability estimate gives the result for $\rho_N$ by Borel-Cantelli. For $\pi_N$ the norms are bounded by $1$ and their expectations have upper limit at most $\|\lambda_k(x)\|$. As functions of the Haar matrices these norms are $2D$-Lipschitz for the product Hilbert-Schmidt distance. Indeed, expand a difference one syllable at a time, using operator norm bounded by ordinary Hilbert-Schmidt norm and $\sum_g\|x_g\|\leq 1$. The concentration estimate for Haar matrices now gives summable upper tails at every fixed positive distance from the mean.
+
+Scaling and applying the self-adjoint result to $x^*x$ gives the assertion for an arbitrary fixed $x$. Finally use a countable dense set of coefficients at each size and on each finite support. The bound $\|\sigma_k(x)\|\leq\|x\|_1$ extends the assertion to all coefficients on one event of probability one.
+\end{proof}
+
+For fixed support and a fixed excess $\delta>0$, the adjoint upper bound still tends to zero for coefficient sizes $k=o(N^2)$. Here we may prescribe one polynomial at each size. Allowing the coefficients to be chosen after drawing the matrices is a different matter, to which we will return.
+
+\section{Reflections and random flags}
+
+Let us apply the norm theorem. We first recall how the number $2\sqrt{r-1}$ appears for a tree of degree $r$. It will turn up in two rather different matrix problems.
+
+\begin{lem}
+On the infinite $r$-regular tree with $r\geq 2$, the adjacency operator $T$ satisfies
+\[
+ \|T\|=2\sqrt{r-1}
+\]
+on the space of square summable functions on the vertices.
+\end{lem}
+
+\begin{proof}
+Here is a short proof of the tree calculation of Kesten \cite{kesten}. Fix a vertex and put $a=r-1$. Orient all edges away from this vertex. On an edge from a parent $v$ to a child $w$ use
+\[
+ 2|f(v)f(w)|\leq a^{-1/2}|f(v)|^2+a^{1/2}|f(w)|^2.
+\]
+At a vertex other than the root the total coefficient is $2\sqrt a$, and at the root it is $(a+1)/\sqrt a\leq 2\sqrt a$. Thus $\|T\|\leq 2\sqrt a$. Conversely put $f(v)=a^{-j/2}$ at distances $0\leq j\leq l$ and zero beyond. There are $ra^{j-1}$ vertices at each positive distance $j$. Hence
+\[
+ \|f\|^2=1+lr/a,\qquad \langle Tf,f\rangle=2lr/\sqrt a.
+\]
+The ratio tends to $2\sqrt a$.
+\end{proof}
+
+For the reflection problem, removing the scalar line is the only adjustment needed. We use $Ad(W)T=WTW^*$ and the operator norm coming from the Hilbert space norm on the matrices.
+
+\begin{thm}
+For $r\geq 2$ let $S_1,\ldots,S_r$ be independent uniform trace zero reflections of even size $N$. Put $\Phi_N=r^{-1}\sum_{i=1}^r Ad(S_i)$. Then
+\[
+ \lim_{N\to\infty}\|\Phi_N|_{M_N^\circ}\|=\frac{2\sqrt{r-1}}r
+\]
+almost surely. For any $0<\delta\leq 1$ the probability of exceeding this limit by more than $\delta$ is at most $C_r/(N^2\delta^{12})$.
+\end{thm}
+
+\begin{proof}
+Take $G_i=\mathbb Z_2$ with nonidentity element $s_i$. Its regular representation is the sum of the two signs, so $\pi_N(s_i)$ has exactly the required law. The restriction of $\Phi_N$ is $\rho_N(P)$ with $P=(s_1+\ldots+s_r)/r$. Its norm converges to $\|\lambda(P)\|$ by strong convergence. Each reduced word is a vertex of the $r$-regular tree, and left multiplication by a generator adds or removes a letter. Thus $r\lambda(P)$ is its adjacency operator. The probability bound follows with coefficient size $1$ and radius $1$.
+\end{proof}
+
+For $r\geq 3$ the limiting norm is strictly smaller than $1$. This gives a family of quantum expanders. Indeed a unital trace preserving channel $\Phi$ with norm $s$ on the traceless matrices satisfies
+\[
+ \|\Phi^l(T)-tr(T)1\|_2\leq s^l\|T-tr(T)1\|_2.
+\]
+We have only $r$ unitary conjugations to average at each step, and for all large sizes we can take the same $s<1$ in this inequality.
+
+There is a distinction worth making here. What if we choose the test matrix before choosing the reflections? This way we usually get a much smaller answer.
+
+\begin{prop}
+For a deterministic sequence $T_N$ of traceless matrices with $\|T_N\|_2=1$ and the average $\Phi_N$ of $r$ independent uniform trace zero reflections acting by conjugation, we have
+\[
+ E(\|\Phi_N(T_N)\|_2^2)=\frac1r+\frac{r-1}{r(N^2-1)^2},
+ \qquad
+ \lim_{N\to\infty}\|\Phi_N(T_N)\|_2=\frac1{\sqrt r}
+\]
+with the limit holding almost surely for each such sequence.
+\end{prop}
+
+\begin{proof}
+For one reflection $S$ the mean $E(Ad(S))$ commutes with every unitary conjugation. Thus it is scalar on $M_N^\circ$. Indeed commuting with diagonal and permutation matrices forces it to act by a common scalar on all off-diagonal matrix units. The same holds for the differences of two diagonal units, by rotating the corresponding $2$ coordinates through $\pi/4$. The scalar is
+\[
+ \frac{|Tr(S)|^2-1}{N^2-1}=-\frac1{N^2-1}.
+\]
+In the squared norm each diagonal term contributes $1$ before division by $r^2$. By independence the mean of each mixed term is the square of this scalar, proving the formula.
+
+For concentration write $S=WDW^*$ and $S'=W'D(W')^*$, with $D$ the fixed sign matrix. Since $\|T_N\|_2=1$, we have
+\[
+ \|ST_NS-S'T_NS'\|_2\leq 2\|S-S'\|\leq 4\|W-W'\|.
+\]
+The operator norm is at most the ordinary Hilbert-Schmidt norm. The squared norm of the average therefore has Lipschitz constant at most $8$ in the product Hilbert-Schmidt distance. Apply Haar concentration to this function and its negative. For each fixed deviation the probabilities are summable, which proves the limit.
+\end{proof}
+
+For example, with $r=3$ a prescribed matrix gives a limiting ratio of about $0.577$, whereas a matrix chosen in the most favorable direction gives about $0.943$. This larger value is optimal even if we choose the reflections ourselves. This is the quantum version of the usual lower bound from closed walks, as in the work of Hastings \cite{hastings}.
+
+\begin{prop}
+For any sequence of $r$ reflections of size $N$, allowing arbitrary eigenspace dimensions, the lower limit of the norms of the averages of their conjugations on traceless matrices is at least $2\sqrt{r-1}/r$.
+\end{prop}
+
+\begin{proof}
+On the full matrix space every word has conjugation trace $|Tr(w(S_1,\ldots,S_r))|^2\geq 0$. The words returning to the origin give $N^2$. If the norm on traceless matrices is $s_N$, we get
+\[
+ 1+(N^2-1)s_N^{2l}\geq Tr(\Phi_N^{2l})\geq N^2\tau(P^{2l}).
+\]
+First let $N$ increase with $l$ fixed. The $2l$-th root of the return probability tends to $\|\lambda(P)\|$ as $l\to\infty$, proving the result.
+\end{proof}
+
+In particular we need $3$ reflections to get a gap. With $2$ factors we can still obtain expansion by changing the factors. Take two independent uniform orthogonal decompositions of $\mathbb C^N$, the first into $p$ equal pieces and the second into $q$ equal pieces. For each decomposition let $E_i$ erase all the off-diagonal blocks of a matrix. How much can remain of a traceless matrix after applying both operations?
+
+\begin{thm}
+Let $G_1,G_2$ be finite groups of respective orders $p,q\geq 2$. Represent each of them on $\mathbb C^N$ by a multiple of its regular representation in an independent Haar basis. Let $E_i$ project orthogonally onto the commutant of the $i$-th group. Then
+\[
+ \lim_{N\to\infty}\|E_1E_2|_{M_N^\circ}\|
+ =\frac{\sqrt{p-1}+\sqrt{q-1}}{\sqrt{pq}}
+\]
+almost surely along common multiples of $p,q$. This includes the two random block decompositions above.
+\end{thm}
+
+\begin{proof}
+In the group algebra of $\Gamma=G_1*G_2$ consider $p_i=|G_i|^{-1}\sum_{g\in G_i}g$. Averaging conjugations over $G_i$ projects onto its commutant, so $E_i$ on traceless matrices is $\rho_N(p_i)$. In the cyclic case a generator has $|G_i|$ distinct eigenvalues, each of multiplicity $N/|G_i|$, and the commutant is exactly the block diagonal algebra. It remains to evaluate $\|\lambda(p_1p_2)\|$.
+
+The range of $\lambda(p_i)$ has orthonormal basis the normalized indicators of the cosets $G_i g$. The matrix of scalar products between the two bases has entry $1/\sqrt{pq}$ when the cosets intersect and zero otherwise. Indeed two cosets of different types meet in at most one element, since the factors have trivial intersection. Join the two cosets containing $g$ by an edge for every $g\in\Gamma$. This graph is connected because the two groups generate $\Gamma$. A cycle without backtracking would give a nonempty reduced alternating word equal to $1$, so we have a tree. The degrees alternate between $p$ and $q$.
+
+Writing $J_i$ for the isometry giving the $i$-th basis, we have $\lambda(p_i)=J_iJ_i^*$. Hence
+\[
+ \|\lambda(p_1p_2)\|=\|J_1^*J_2\|,\qquad
+ \begin{pmatrix}0&J_1^*J_2\\J_2^*J_1&0\end{pmatrix}
+ =\frac1{\sqrt{pq}} T,
+\]
+where $T$ is the adjacency operator. The norm of the block matrix is the norm of either off-diagonal block.
+
+The norm of this biregular tree is classical, see Godsil and Mohar \cite{gm}. We can compute it much as for an ordinary regular tree. Put $a=\sqrt{p-1}$ and $b=\sqrt{q-1}$. Choose a root of degree $p$. On each edge from a parent $v$ of degree $p$ to a child $w$ use
+\[
+ 2|f(v)f(w)|\leq a^{-1}|f(v)|^2+a|f(w)|^2.
+\]
+Use $b$ instead of $a$ if the parent has degree $q$. At each vertex other than the root the total coefficient is $a+b$. At the root we get $p/a=a+1/a\leq a+b$. Thus $\|T\|\leq a+b$.
+
+For the converse start at $1$ at the root and divide the value at each parent by $a$ or $b$, respectively, to get the common value at its children. Cut off after level $2l$. Each positive level has the same squared mass $p/a^2$, since after the first step we divide by the square root of the number of children. The contribution of the edges entering a level to $\langle Tf,f\rangle$ is twice its mass times $a$ or $b$, alternately. Thus
+\[
+ \frac{\langle Tf,f\rangle}{\|f\|^2}
+ =\frac{2l(a+b)p/a^2}{1+2lp/a^2}\longrightarrow a+b.
+\]
+Dividing by $\sqrt{pq}$ gives the result.
+\end{proof}
+
+For $p=q=3$, alternating the two block projections and averaging $3$ reflections give exactly the same limiting norm. Both come from the same tree. Already $p=2,q=3$ gives a gap, since $(1+\sqrt 2)/\sqrt 6<1$. Can we do better by choosing the blocks ourselves?
+
+\begin{prop}
+For any unitary representations of groups of orders $p,q\geq 2$ in dimension $N$, let $E_1,E_2$ be the orthogonal projections onto their commutants. Then
+\[
+ \liminf_{N\to\infty}\|E_1E_2|_{M_N^\circ}\|
+ \geq\frac{\sqrt{p-1}+\sqrt{q-1}}{\sqrt{pq}}
+\]
+for every sequence of such representations, with arbitrary multiplicities.
+\end{prop}
+
+\begin{proof}
+Let $\pi$ denote the resulting representation of $G_1*G_2$ and let $s_N$ be the norm in question. Take the averages $p_i$ in the two finite groups and put $x=p_1p_2p_1$. This element is positive in the regular representation, with $\|\lambda(x)\|=\|\lambda(p_1p_2)\|^2$. The coefficients of every power of $x$ are $\geq 0$. Thus on the full matrix space
+\[
+ 1+(N^2-1)s_N^{2l}\geq Tr((E_1E_2E_1)^l)
+ =\sum_g (x^l)_g |Tr(\pi(g))|^2\geq N^2\tau(x^l).
+\]
+Here we used $E_1E_2E_1=(E_1E_2)(E_1E_2)^*$. Letting $N$ grow and then taking $2l$-th roots as $l\to\infty$ gives $\|\lambda(p_1p_2)\|$ as a lower bound. The tree computation finishes the proof.
+\end{proof}
+
+Here are some numerical values obtained with \texttt{norms.py}. We use $\Phi_r$ for the average of $r$ reflections acting by conjugation and write $E_pE_q$ for the successive block projections in independent bases with $p,q$ blocks. All norms are on the traceless matrices. Each entry above the last row comes from a single draw.
+\begin{center}
+\begin{tabular}{crrrr}
+\toprule
+$N$&$\|\Phi_3\|$&$\|\Phi_4\|$&$\|E_2E_3\|$&$\|E_3E_3'\|$\\
+\midrule
+$24$&$0.9386$&$0.8610$&$0.9814$&$0.9399$\\
+$48$&$0.9424$&$0.8644$&$0.9853$&$0.9438$\\
+$72$&$0.9422$&$0.8652$&$0.9855$&$0.9430$\\
+\midrule
+Limit&$0.9428$&$0.8660$&$0.9856$&$0.9428$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the last column the prime reminds us to choose a fresh decomposition. Using the same one twice would give norm $1$.
+
+\section{Changing the matrix size}
+
+Let us come back to the pair of unitaries from \cite{characters}. Take $3$ independent uniform trace zero reflections $S_1,S_2,S_3$ of even size $N$, and put
+\[
+ U=S_2S_1,\qquad V=S_3S_1.
+\]
+At a given size we know how to separate many words at once. Can we arrange for the matrices themselves to vary very little as we increase the size? For instance, can we double the size, choose the new matrices and conjugate them so as to get close to $U\otimes 1_2,V\otimes 1_2$? To see what the expansion estimates have to say about this, we first need to pass from the $3$ reflections to their $2$ products.
+
+\begin{thm}
+For $U=S_2S_1,V=S_3S_1$ as above, let $\alpha_N,\beta_N$ be the respective operator norms on the traceless matrices $M_N^\circ$, with the $2$-norm, of
+\[
+ P=\frac{1+Ad(U)+Ad(V)}3,\qquad
+ Q=\frac{Ad(U)+Ad(U^*)+Ad(V)+Ad(V^*)}4.
+\]
+Then $\alpha_N\to 2\sqrt 2/3$ and $\beta_N\to\sqrt 3/2$ almost surely as $N$ tends to infinity through even integers.
+\end{thm}
+
+\begin{proof}
+The first norm is exactly the one for the reflections. Indeed
+\[
+ P=\frac{Ad(S_1)+Ad(S_2)+Ad(S_3)}3\,Ad(S_1),
+\]
+and the last factor is unitary on $M_N^\circ$. This gives the first limit.
+
+For the second, write $a,b,c$ for the involutions generating $\Gamma=\mathbb Z_2*\mathbb Z_2*\mathbb Z_2$. Put $u=ba,v=ca$. Substituting $b=ua,c=va$ gives
+\[
+ \Gamma=\langle u,v,a\mid a^2=1,\ aua=u^{-1},\ ava=v^{-1}\rangle.
+\]
+Thus $\Gamma$ is the semidirect product of $F_2=\langle u,v\rangle$ by $\mathbb Z_2$, acting by inversion of each generator. The even words form precisely this free subgroup.
+
+In the adjoint representation $\rho_N$ on the traceless matrices, $Q$ is the image of $(u+u^{-1}+v+v^{-1})/4$. By strong convergence its limiting norm is the norm in the regular representation of $\Gamma$. On restriction to $F_2$ we have $2$ copies of its regular representation, one on each right coset. We therefore get the norm of simple random walk on the tree of degree $4$, namely $2\sqrt 3/4$ by Kesten \cite{kesten}.
+\end{proof}
+
+There is an interesting comparison with independent Haar unitaries. In an average of $3$ independent Haar conjugations we can multiply on the right by the inverse of the first one. This preserves the singular values and gives an average of the form $P$ with $U,V$ independent Haar. For estimates on such averages see Timhadjelt \cite{tim}. Here $U,V$ have a common reversing symmetry, since $S_1US_1=U^*$ and $S_1VS_1=V^*$.
+
+Here are a few small sizes, using one draw of the $3$ reflections at each size. The program \texttt{spectra.py} gives both ends of the spectrum of the two self-adjoint averages, the one for the reflections and the one for the symmetric walk. Taking the larger absolute value gives the following norms.
+\begin{center}
+\begin{tabular}{crrrr}
+\toprule
+$N$&$8$&$16$&$24$&$32$\\
+\midrule
+$\alpha_N$&$0.9341712$&$0.9428063$&$0.9442050$&$0.9417902$\\
+$\beta_N$&$0.8608865$&$0.8755707$&$0.8656893$&$0.8666651$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+We will compare the matrix algebras inside a finite von Neumann algebra $M$ with faithful normal tracial state $\tau$. Write $\|x\|_2^2=\tau(x^*x)$ and denote by $p_B$ the orthogonal projection of $L^2(M)$ onto a unital matrix subalgebra $B$. Thus
+\[
+ d_2(x,B)=\inf_{b\in B}\|x-b\|_2=\|x-p_Bx\|_2.
+\]
+The following calculation works equally well when $M$ is a matrix algebra and when $M$ is the hyperfinite $\mathrm{II}_1$ factor. We write $L_W$ for left multiplication by $W$ on $L^2(M)$, and use the ordinary trace $Tr$ for finite rank operators on this space.
+
+\begin{lem}
+Let $A\simeq M_N,B\simeq M_d$ be unital matrix subalgebras of $M$. For a unitary $W$ in $M$ put
+\[
+ f(W)=\frac1{d^2}Tr(L_Wp_BL_W^*p_B).
+\]
+We have $f(W)=1-d_2(W,B)^2$, and the Haar average over the unitary group of $A$ satisfies
+\[
+ \int_{U(A)} f(W)\,dW=\frac{Tr(p_Ap_B)}{N^2}\leq\frac{d^2}{N^2}.
+\]
+In particular the bound is independent of the positions of the $2$ algebras.
+\end{lem}
+
+\begin{proof}
+The numerator is the squared Hilbert-Schmidt norm of $p_BL_Wp_B$. On $B$ this compression is left multiplication by $p_BW$. Indeed for $b,c\in B$ we have
+\[
+ \tau(c^*Wb)=\tau(bc^*W)=\tau(bc^*p_BW).
+\]
+Left multiplication by $x$ on $M_d$ has squared Hilbert-Schmidt norm $d^2\|x\|_2^2$, as we see on the normalized matrix units. Thus $f(W)=\|p_BW\|_2^2$.
+
+Now regard a Haar unitary $W$ in $A$ as a random unit vector in the $N^2$-dimensional space $A$. The mean projection onto its line is $p_A/N^2$. Indeed it commutes with both left and right multiplication by unitaries in $A$, hence is scalar on $A$, and has trace $1$. Taking the trace against $p_B$ gives the formula, and $Tr(p_Ap_B)\leq Tr(p_B)=d^2$.
+\end{proof}
+
+We can now measure the cost of changing the size. Here $U,V$ can be any pair of unitaries.
+
+\begin{thm}
+Let $U,V$ belong to $U(A)$ for $A\simeq M_N$ in a finite tracial von Neumann algebra $M$. Let $\alpha_N,\beta_N$ be the respective norms on the traceless subspace of $A$ of the operators
+\[
+ P=\frac{1+Ad(U)+Ad(V)}3,\qquad
+ Q=\frac{Ad(U)+Ad(U^*)+Ad(V)+Ad(V^*)}4.
+\]
+For every unital $B\simeq M_d$ in $M$, with $d\leq N$, we have
+\[
+ d_2(U,B)^2+d_2(V,B)^2
+ \geq\max\{3(1-\alpha_N),2(1-\beta_N)\}
+ \left(1-\frac{d^2}{N^2}\right).
+\]
+No divisibility assumption on $d,N$ is needed.
+\end{thm}
+
+\begin{proof}
+Let $W\in U(A)$ act on the Hilbert space of Hilbert-Schmidt operators on $L^2(M)$ by $T\mapsto L_WTL_W^*$. Call this action $\sigma$ and let $e$ be the projection onto its fixed vectors. Why should the same norms occur here? Using matrix units in $A$, we can write $L^2(M)=\mathbb C^N\otimes K$ with $L_W=W\otimes 1$. The Hilbert-Schmidt space is then the tensor product of the Hilbert-Schmidt spaces on $\mathbb C^N$ and $K$. Thus
+\[
+ \sigma(W)=Ad(W)\otimes 1,\qquad e=\int_{U(A)}\sigma(W)\,dW.
+\]
+Off the fixed vectors we have exactly the action on traceless matrices with a multiplicity.
+
+Take the unit vector $\xi=p_B/d$. The preceding calculation gives
+\[
+ \langle\sigma(W)\xi,\xi\rangle=f(W),\qquad
+ \|e\xi\|^2=\int_{U(A)}f(W)\,dW\leq d^2/N^2.
+\]
+For an average $T$ of these operators with norm $s$ off the fixed vectors we have
+\[
+ 1-Re\,\langle T\xi,\xi\rangle\geq (1-s)(1-\|e\xi\|^2).
+\]
+Use the averages defining $P,Q$ with $Ad$ replaced by $\sigma$. Since $f(W^*)=f(W)$, the left hand side is the sum of the $2$ squared distances divided by $3$ and by $2$, respectively. Taking the better bound gives the result.
+\end{proof}
+
+For example, consider the random pair of size $N$ and try to approximate it by any pair of half the size, repeated twice in any basis. Almost surely the lower limit of the sum of the squared errors is at least $3(2-\sqrt 3)/4$. The smaller matrices can even be chosen after seeing the larger ones.
+
+How much room is there in the inequality? The program \texttt{size\_change.py} takes $N=16$ and conjugates $M_8\otimes 1_2$ inside $M_{16}$. Starting from a random basis and keeping the improvements among $4000$ proposed changes of basis, the sum goes from $1.5335$ to $1.1141$. The lower bound for this sample is $0.1951$. Finding the minimum over all bases seems to be an interesting problem even in small dimensions.
+
+We can also compare the members of a single sequence, without specifying the smaller one in advance.
+
+\begin{cor}
+Let $U_N=S_2S_1,V_N=S_3S_1$ be our random pairs of even size $N$. Almost surely, for every choice of unital embeddings of the matrix algebras in a common finite tracial von Neumann algebra, we have
+\[
+ \liminf_{N\to\infty}
+ \left(\|U_N-U_d\|_2^2+\|V_N-V_d\|_2^2\right)\geq 2-\sqrt 3
+\]
+for each fixed even $d$. In particular no subsequence of the pairs can be made Cauchy in the $2$-norm, even allowing arbitrary changes of basis in the hyperfinite $\mathrm{II}_1$ factor $R$.
+\end{cor}
+
+\begin{proof}
+Take $B$ to be the copy of $M_d$ containing the earlier pair. The sum of squares is at least $2(1-\beta_N)(1-d^2/N^2)$, where $\beta_N$ is the norm of the symmetric average on traceless matrices of size $N$. Almost surely $\beta_N\to\sqrt 3/2$, and the estimate holds simultaneously for all the embeddings. In a Cauchy subsequence we could fix $d$ far enough along the subsequence and make the sum less than $1/4$ at every later term, whereas $2-\sqrt 3>1/4$.
+\end{proof}
+
+Popa \cite{popa} asks whether $F_2$ embeds discretely into $U(R)$ for the $2$-norm topology. In each fixed matrix size the almost-laws of Thom \cite{thom} give nonidentity words arbitrarily close to $1$, uniformly over all pairs. Increasing the size lets us keep more and more words away from $1$. The corollary explains the cost of trying to do this with our random reflections. Their spectral gaps prevent even a subsequence from converging in $R$. Popa's question allows arbitrary pairs in $R$ and requires only a uniform distance from $1$ on nonidentity words.
+
+\section{Choosing the smaller matrices}
+
+For a pair of unitaries $U,V$ the closest points of a matrix subalgebra need not be unitary. Let us now insist on approximating by unitaries, and see what we can gain when the smaller size $d$ is small compared with $N$.
+
+There are two choices to make. We have to choose the smaller matrices, and we have to decide how to place the two algebras relative to each other. We can make the second choice first, by looking at a single real number. For $W,Z\in U_d$ put
+\[
+ F_{W,Z}(U,V)=\sup\frac12 Re\,\tau(UW^*+VZ^*),
+\]
+where the supremum is over all unital embeddings of $M_N$ and $M_d$ into a common finite von Neumann algebra with a faithful normal tracial state $\tau$. We use the same letters for the matrices and their images. Equivalently, one can take the supremum over tracial states on the unital full free product $M_N*M_d$, using their tracial representations. The infimum of the sum of the two squared distances is $4-4F_{W,Z}(U,V)$.
+
+\begin{lem}
+For fixed $W,Z\in U_d$ and $U=S_2S_1,V=S_3S_1$ from independent uniform trace zero reflections in dimension $N$, we have
+\[
+ E(F_{W,Z}(U,V))\leq \frac{\sqrt 3}2+C(d/N)^{1/6}
+\]
+with an absolute constant, for all $1\leq d\leq N$.
+\end{lem}
+
+\begin{proof}
+For any placement in $M$, left multiplication by $M_N$ commutes with right multiplication by $M_d$ on $L^2(M)$. Thus we have a unital representation of $M_N\otimes M_d^{opp}$, a full matrix algebra. Under the identification of the opposite algebra by transposition the operator $\xi\mapsto U\xi W^*$ corresponds to $U\otimes\bar W$. Consider
+\[
+ H=\frac14\big(U\otimes\bar W+V\otimes\bar Z+
+                  U^*\otimes\bar W^*+V^*\otimes\bar Z^*\big).
+\]
+Its matrix coefficient at the unit vector $1$ in the representation just described is precisely $Re\,\tau(UW^*+VZ^*)/2$. Consequently $F_{W,Z}(U,V)\leq\|H\|$ for every realization.
+
+This is a polynomial with coefficients of size $d$ in the original reflections. Its group algebra support has length at most $2$ and the coefficient norms sum to $1$. What is the corresponding regular norm? In the even subgroup $F_2=\langle u,v\rangle$ put $\sigma(u)=\bar W,\sigma(v)=\bar Z$. This defines a representation since the subgroup is free. The unitary
+\[
+ \delta_g\otimes\xi\longmapsto\delta_g\otimes\sigma(g)\xi
+\]
+on $l^2(F_2)\otimes\mathbb C^d$ conjugates $\lambda(g_0)\otimes 1$ to $\lambda(g_0)\otimes\sigma(g_0)$ for each $g_0\in F_2$. We therefore have the norm $\sqrt 3/2$ of the ordinary walk, on both cosets.
+
+The estimate for the original random representation $\pi_N$ with matrix coefficients now gives $P(\|H\|>\sqrt 3/2+t)\leq Cd/(Nt^6)$ for $0<t\leq 1$. Integrate the smaller of this bound and $1$, splitting the integral at $(d/N)^{1/6}$. Since $\|H\|\leq 1$, this proves the estimate.
+\end{proof}
+
+Why keep the supremum $F_{W,Z}$ when the matrix norm already bounds it? A change on a single line can affect a matrix norm appreciably. A normalized trace barely sees it. In this way we will have enough concentration to handle all the $W,Z$ at once.
+
+\begin{thm}
+Let $U_N=S_2S_1,V_N=S_3S_1$ be obtained from $3$ independent uniform trace zero reflections of even size $N$. Almost surely, for all sufficiently large $N$, we have
+\[
+ \|U_N-W\|_2^2+\|V_N-Z\|_2^2
+ \geq 4-2\sqrt 3-C(d/N)^{1/6}
+\]
+simultaneously for all $1\leq d\leq N$, all $W,Z\in U_d$ and all unital embeddings of the two matrix algebras into a common finite tracial von Neumann algebra. Here $C$ is an absolute constant.
+\end{thm}
+
+\begin{proof}
+With either pair fixed, changing the other changes $F$ by at most half the sum of the two normalized $2$-norm distances. Indeed Cauchy-Schwarz gives this for each trace before taking the supremum, with the same bound for all placements. In particular $F$ is continuous. Each reflection is obtained by conjugating a fixed unitary by a Haar matrix. By expanding the differences of the two products, the Lipschitz constant of $F_{W,Z}$ in the $3$ Haar matrices for the ordinary Hilbert-Schmidt distance is at most $4/\sqrt N$. Thus
+\[
+ P(F_{W,Z}>E(F_{W,Z})+t)\leq \exp(-cN^2t^2).
+\]
+
+Set $a=(d/N)^{1/6}$. A net of mesh $a$ for $U_d$ in normalized $2$-norm has at most $(3/a)^{2d^2}$ points if we take a maximal $a$-separated family. Indeed the disjoint balls of radius $a/2$ are contained in the ball of radius $1+a/2$ in real dimension $2d^2$. For the two copies use the product net. By the expectation bound and the Lipschitz estimate in $W,Z$,
+\[
+ P\left(\sup_{W,Z} F_{W,Z}>\sqrt 3/2+(C+K+1)a\right)
+ \leq\exp\big(4d^2\log(3/a)-cK^2N^2a^2\big).
+\]
+Since $d^2/(N^2a^2)=a^{10}$, an absolute $K$ makes the exponent at most $-N^2a^2\leq -N^{5/3}$. Summing first over $d\leq N$ and then over $N$ proves the assertion by Borel-Cantelli and the identity for the squared distances.
+\end{proof}
+
+In particular the lower limit is at least $4-2\sqrt 3$ when $d=o(N)$. This also gives a bound against a fixed pair of unitaries in the hyperfinite factor, where there need be no finite dimension in sight.
+
+\begin{cor}
+Almost surely, for every choice of unital embeddings of $M_N$ in the hyperfinite $\mathrm{II}_1$ factor $R$ we have
+\[
+ \liminf_{N\to\infty}
+ \big(\|U_N-W\|_2^2+\|V_N-Z\|_2^2\big)\geq 4-2\sqrt 3
+\]
+for every pair of unitaries $W,Z\in R$.
+\end{cor}
+
+\begin{proof}
+Use the increasing matrix stages of the infinite tensor product description of $R$. The conditional expectations of $W$ onto these stages are contractions $w$ converging to $W$ in $2$-norm. Extend the polar part of $w$ to a unitary in the same matrix algebra. The extra cost is
+\[
+ \|1-|w|\|_2\leq\sqrt{1-\|w\|_2^2}\longrightarrow 0.
+\]
+Do the same for $Z$. With the stage fixed apply the estimate for all placements and let $N$ tend to infinity. We can then let the stage increase to get the stated bound.
+\end{proof}
+
+How much of this last conclusion can we get just from the traces of words? There is a useful elementary estimate which answers the question for fixed $d$. It also shows where the dimension enters if we try to use moments alone.
+
+\begin{prop}
+Let $U,V$ and $W,Z$ be pairs of unitaries in unital copies of $M_N$ and $M_d$ inside a common finite tracial von Neumann algebra. For $l\geq 1$ put
+\[
+ e_l=\max_{1\leq |g|\leq l}|tr(g(U,V))|,
+\]
+using reduced length in $F_2=\langle u,v\rangle$. Then for every integer $p\geq 1$ we have
+\[
+ \left|\frac12 Re\,\tau(UW^*+VZ^*)\right|^{4p}
+ \leq d^2\left(\left(\frac{\sqrt 3}2\right)^{4p}+e_{4p}\right)
+\]
+for the given tracial state $\tau$, independently of the two embeddings.
+\end{prop}
+
+\begin{proof}
+Use left and right multiplication on $L^2(M)$, where $M$ is the ambient algebra. Under transposition on the opposite algebra the matrix $T=\sum T_{ij}\otimes e_{ij}$ acts by $\xi\mapsto\sum T_{ij}\xi e_{ji}$. At the unit vector $1$ we have
+\[
+ |\langle T1,1\rangle|
+ \leq\left(\sum_{ij}\|T_{ij}\|_2^2\right)^{1/2}
+      \left(\sum_{ij}\|e_{ji}\|_2^2\right)^{1/2}
+ =d\,tr_{Nd}(T^*T)^{1/2}.
+\]
+This is just Cauchy-Schwarz, with $tr_{Nd}$ the normalized matrix trace.
+
+Take the self-adjoint matrix
+\[
+ H=\frac14\big(U\otimes\bar W+V\otimes\bar Z+
+                  U^*\otimes\bar W^*+V^*\otimes\bar Z^*\big).
+\]
+Its coefficient at $1$ is the real number on the left in the statement, before taking the power. By convexity and the estimate with $T=H^{2p}$,
+\[
+ |\langle H1,1\rangle|^{4p}
+ \leq \langle H^{2p}1,1\rangle^2
+ \leq d^2 tr_{Nd}(H^{4p}).
+\]
+In this last normalized trace we are averaging
+\[
+ tr(g(U,V))tr(g(W,Z)^*)
+\]
+over the simple walk of length $4p$ on $F_2$. The words reducing to the identity have total probability at most $(\sqrt 3/2)^{4p}$ by the tree norm. Every other summand is bounded in absolute value by $e_{4p}$.
+\end{proof}
+
+Suppose now that $U_N,V_N$ have the regular limiting traces. In other words $e_l\to 0$ for each fixed $l$. Fix $d$ and let $N$ go to infinity, allowing the two smaller unitaries and all embeddings to vary. The upper limit of the absolute correlation is at most
+\[
+ d^{1/(2p)}\frac{\sqrt 3}2.
+\]
+We can now let $p$ go to infinity. Thus we get the same lower bound $4-2\sqrt 3$ on the sum of the squared distances for fixed $d$, and by matrix approximation against any fixed pair in $R$.
+
+We can also see exactly what we get by using our estimate on balls. Put $\gamma=\sqrt 3/2$ and take $4p$ to be the largest multiple of $4$ below $\log N/\log(1/\gamma)$. In the reflection model the length in the involutions is at most twice the length in $F_2$. Thus almost surely
+\[
+ \gamma^{4p}+e_{4p}=O\left(\frac{(\log N)^{3/2}}N\right).
+\]
+For $d\leq N^\theta$ with $0\leq\theta<1/2$, taking $4p$-th roots now gives
+\[
+ \limsup_{N\to\infty}
+ \left|\frac12 Re\,\tau(U_NW^*+V_NZ^*)\right|
+ \leq \gamma^{1-2\theta}.
+\]
+This bound deteriorates with $\theta$ and gives nothing at $\theta=1/2$. By using the norm estimate with matrix coefficients and concentration we kept the same bound $\gamma$ all the way up to $d=o(N)$.
+
+There is a simple reason to be careful when $d$ increases. Take any sequence of pairs of size $j$ having the regular limiting traces. Repeat the $j$-th pair $j$ times, to obtain a pair of size $N=j^2$. All word traces are unchanged. Yet for $d=j=\sqrt N$ the sum of the squared distances can be made zero. Thus the regular limiting traces alone allow perfect approximation at this size.
+
+How close can one actually get? For $d=1$ we can optimize the two phases separately. The least sum of squared distances is
+\[
+ 4-2|tr(U_N)|-2|tr(V_N)|\longrightarrow 4.
+\]
+Already here the lower bound $4-2\sqrt 3$ loses something. For larger $d$ the norm estimate uses all unit vectors of a tensor product to bound a particular matrix coefficient. It would be interesting to compute the optimal asymptotic error for each fixed $d$, and then for $d$ increasing with $N$.
+
+\phantomsection\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{99}
+
+\bibitem{universal} Banica, Claude and Codex, Universal models for discrete group duals, \mbox{zenodo:25031324} (2026).
+
+\bibitem{bj} M. Barbieri and U. Jezernik, Strong convergence of random representations of free products of finite groups, \mbox{arXiv:2602.11905} (2026).
+
+\bibitem{bc} C. Bordenave and B. Collins, Strong asymptotic freeness for independent uniform variables on compact groups associated to nontrivial representations, \emph{Invent. Math.} \textbf{237} (2024), 221-273.
+
+\bibitem{bc2} C. Bordenave and B. Collins, Norm of matrix-valued polynomials in random unitaries and permutations, \mbox{arXiv:2304.05714} (2023).
+
+\bibitem{characters} ChatGPT and Banica, Random matrix models for free group characters, \mbox{zenodo:25440658} (2026).
+
+\bibitem{cg} C.-F. Chen, J. Garza-Vargas, J.A. Tropp and R. van Handel, A new approach to strong convergence, \emph{Ann. of Math.} (2) \textbf{203} (2026), 555-602.
+
+\bibitem{cg2} C.-F. Chen, J. Garza-Vargas and R. van Handel, A new approach to strong convergence II. The classical ensembles, \emph{Geom. Funct. Anal.} \textbf{36} (2026), 831-890.
+
+\bibitem{cmp} B. Collins, M. Magee and D. Puder, Automorphism-invariant positive definite functions on free groups, \emph{Proc. 27th Internat. Conf. Operator Theory}, \emph{Theta Ser. Adv. Math.} \textbf{23} (2020), 115-137.
+
+\bibitem{cm} B. Collins and C. Male, The strong asymptotic freeness of Haar and deterministic matrices, \emph{Ann. Sci. \'Ec. Norm. Sup\'er.} (4) \textbf{47} (2014), 147-163.
+
+\bibitem{dhk} B.K. Driver, B.C. Hall and T. Kemp, The large-$N$ limit of the Segal-Bargmann transform on $U_N$, \emph{J. Funct. Anal.} \textbf{265} (2013), 2585-2644.
+
+\bibitem{gm} C.D. Godsil and B. Mohar, Walk generating functions and spectral measures of infinite graphs, \emph{Linear Algebra Appl.} \textbf{107} (1988), 191-206.
+
+\bibitem{rd} U. Haagerup, An example of a nonnuclear $C^*$-algebra, which has the metric approximation property, \emph{Invent. Math.} \textbf{50} (1979), 279-293.
+
+\bibitem{harrow} A.W. Harrow, Quantum expanders from any classical Cayley graph expander, \emph{Quantum Inf. Comput.} \textbf{8} (2008), 715-721.
+
+\bibitem{hastings} M.B. Hastings, Random unitaries give quantum expanders, \emph{Phys. Rev. A} \textbf{76} (2007), 032315.
+
+\bibitem{jol} P. Jolissaint, Rapidly decreasing functions in reduced $C^*$-algebras of groups, \emph{Trans. Amer. Math. Soc.} \textbf{317} (1990), 167-196.
+
+\bibitem{kesten} H. Kesten, Symmetric random walks on groups, \emph{Trans. Amer. Math. Soc.} \textbf{92} (1959), 336-354.
+
+\bibitem{lsy} C. Lancien, P. Oliveira Santos and P. Youssef, Limiting spectral distribution of random self-adjoint quantum channels, \emph{Math. Phys. Anal. Geom.} \textbf{27} (2024), 15.
+
+\bibitem{ly} C. Lancien and P. Youssef, A note on quantum expanders, \emph{Lett. Math. Phys.} \textbf{115} (2025), 140.
+
+\bibitem{mdl} M. Magee and M. de la Salle, Strong asymptotic freeness of Haar unitaries in quasi-exponential dimensional representations, \emph{Geom. Funct. Anal.} \textbf{36} (2026), 152-200.
+
+\bibitem{mpv} M. Magee, D. Puder and R. van Handel, Strong convergence of uniformly random permutation representations of surface groups, \mbox{arXiv:2504.08988} (2025).
+
+\bibitem{mm} E.S. Meckes and M.W. Meckes, Spectral measures of powers of random matrices, \emph{Electron. Commun. Probab.} \textbf{18} (2013), no. 78, 1-13.
+
+\bibitem{mss} J.A. Mingo, P. \'Sniady and R. Speicher, Second order freeness and fluctuations of random matrices. II. Unitary random matrices, \emph{Adv. Math.} \textbf{209} (2007), 212-240.
+
+\bibitem{flat} Opus 5.5 and Teo 2.0, Flat linearity of uniform groups, \mbox{zenodo:24229311} (2026).
+
+\bibitem{par} F. Parraud, Asymptotic expansion of smooth functions in deterministic and iid Haar unitary matrices, and application to tensor products of matrices, \emph{Ann. Probab.} \textbf{54} (2026), 2310-2376.
+
+\bibitem{popa} S. Popa, \href{https://sorintpopa.wordpress.com/2025/10/14/q4-can-one-embed-latex-mathbbf_2-discretely-into-latex-mathcalumathcalr/}{Q4: Can one embed $F_2$ discretely into $\mathcal U(R)$?}, \emph{W*-News}, October 14 (2025).
+
+\bibitem{thom} A. Thom, Convergent sequences in discrete groups, \emph{Canad. Math. Bull.} \textbf{56} (2013), 424-433.
+
+\bibitem{tim} S. Timhadjelt, Non-Hermitian expander obtained with Haar distributed unitaries, \emph{Random Matrices Theory Appl.} \textbf{14} (2025), 2550011.
+
+\bibitem{voi} D. Voiculescu, Limit laws for random matrices and free products, \emph{Invent. Math.} \textbf{104} (1991), 201-220.
+
+\end{thebibliography}
+\end{document}

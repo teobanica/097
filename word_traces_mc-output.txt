@@ -1,0 +1,13 @@
+N=24, 20000 samples. c is a 3-cycle, h a transposition.
+word         matches   mean |Tr|^2    standard error
+a b a^2 b        1         1.003        0.010
+(a b)^2          2         2.003        0.014
+(a c)^3          3         2.994        0.021
+a c a h          1         1.002        0.007
+(b h)^2          2         1.997        0.020
+a b h            1         0.994        0.007
+Rotation, mean real cross moment: 1.0031
+Non-rotation, mean cross moment: -0.0050+0.0004j
+All conjugates b a b passed the torsion trace check.
+N=8: E Z_abab = -0.01575 +- 0.00018 (exact -0.01587); E Z_ab^2 = 0.01586 (exact 0.01587)
+N=6: E||Phi(T)||^2 = 0.33405 +- 0.00021; formula 0.33388
